@@ -388,11 +388,11 @@ button { font: inherit; color: inherit; }
   top: 62%;
   border-top: 2px dashed rgba(18, 21, 58, .25);
 }
-.billett--quiz {
+.billett--quiz, .billett--perf {
   -webkit-mask: radial-gradient(circle 11px at 0 var(--perf), transparent 97%, #000) left / 51% 100% no-repeat, radial-gradient(circle 11px at 100% var(--perf), transparent 97%, #000) right / 51% 100% no-repeat;
   mask: radial-gradient(circle 11px at 0 var(--perf), transparent 97%, #000) left / 51% 100% no-repeat, radial-gradient(circle 11px at 100% var(--perf), transparent 97%, #000) right / 51% 100% no-repeat;
 }
-.billett--quiz::before { top: var(--perf); }
+.billett--quiz::before, .billett--perf::before { top: var(--perf); }
 .billett.skriver { animation: skriv .5s ease-in-out infinite; }
 @keyframes skriv { 50% { translate: 1px 0; } }
 .billett__luke { margin: 0; font: 700 13px/1 var(--tekst); opacity: .65; }
@@ -410,6 +410,31 @@ button { font: inherit; color: inherit; }
 .cameo-ramme .cameo { height: 230px; width: auto; animation: cameo .7s cubic-bezier(.2,1.3,.4,1) both; }
 .cameo-ramme .figur-drakt.cameo { height: 250px; margin-bottom: -40px; }
 .cameo-ramme .figur-julaften.cameo { height: 300px; margin-bottom: -96px; }
+.cameo-ramme .figur-tap.cameo { height: 236px; margin-bottom: -14px; }
+
+/* «Nesten!» når et forsøk ikke lyktes */
+.billett--tap .billett__tittel { color: var(--natt-3); }
+.billett__taptekst { margin: 12px 0 0; font: 650 18px/1.35 var(--tekst); }
+.billett--tap .billett__info { margin-top: 16px; }
+
+/* Fellesbrukeren: pynt i stedet for kroner */
+.billett__pynt { width: 92px; margin: 12px auto 0; }
+.billett__pynt svg { display: block; width: 100%; height: auto; overflow: visible; }
+.billett__pynt.stempel { animation: stempel .45s cubic-bezier(.2,1.6,.4,1) both; }
+.billett__pyntnavn { margin: 8px 0 0; font: 400 26px/1.1 var(--display); }
+.billett--pynt .billett__info { margin-top: 16px; }
+.pyntrad { display: flex; align-items: center; gap: 14px; margin-top: 14px; }
+.pyntrad .hilsen { margin-top: 0; }
+.pyntrad__tre { flex: none; width: 96px; padding: 4px; border: 0; border-radius: 14px; background: rgba(255, 255, 255, .06); cursor: pointer; }
+.pyntrad__tre:focus-visible { outline: 3px solid var(--paere); outline-offset: 2px; }
+.tre { display: block; width: 100%; height: auto; overflow: visible; }
+.tre__pynt--ny { animation: pyntInn .7s .35s cubic-bezier(.2,1.6,.4,1) both; }
+@keyframes pyntInn { from { transform: scale(0); } to { transform: scale(1); } }
+.storttre { width: min(340px, 90vw); text-align: center; }
+.storttre__tre { width: min(300px, 80vw); margin: 0 auto; }
+.storttre__tekst { margin: 10px 0 0; color: var(--sno); font-size: 16px; line-height: 1.4; }
+.stubb--pynt { padding: 3px; }
+.stubb--pynt svg { width: auto; height: 100%; max-height: 40px; }
 .cameo-boble { position: absolute; z-index: 4; right: -6px; bottom: calc(100% + 150px); animation: boble .35s .45s cubic-bezier(.2,1.4,.4,1) both; }
 @keyframes cameo { from { transform: translateY(105%); } to { transform: none; } }
 
@@ -432,6 +457,7 @@ button { font: inherit; color: inherit; }
   .cameo-ramme .cameo { height: 180px; }
   .cameo-ramme .figur-drakt.cameo { height: 200px; }
   .cameo-ramme .figur-julaften.cameo { height: 250px; margin-bottom: -80px; }
+  .cameo-ramme .figur-tap.cameo { height: 196px; }
   .beskjed__innhold { height: 250px; }
   .beskjed .figur { height: 220px; }
   .cameo-boble { bottom: calc(100% + 110px); }
@@ -546,6 +572,9 @@ button { font: inherit; color: inherit; }
 .klovn__fjaer { width: 26%; height: 64px; margin: -6px auto 0; transform-origin: 50% 100%; animation: fjaer .7s cubic-bezier(.2,1.8,.4,1) both; }
 .klovn__fjaer svg { display: block; width: 100%; height: 100%; }
 .klovn__boble { position: absolute; left: 72%; top: -10px; white-space: nowrap; animation: boble .35s cubic-bezier(.2,1.4,.4,1) both; }
+.nitte { position: absolute; left: 50%; bottom: 62%; width: 46%; margin-left: -23%; pointer-events: none; animation: nittePop .55s cubic-bezier(.2,1.6,.4,1) both; }
+.nitte svg { display: block; width: 100%; height: auto; }
+@keyframes nittePop { from { transform: translateY(45%) scale(.3); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes fjaer { from { transform: scaleY(0); } to { transform: scaleY(1); } }
 @keyframes klovnhode { from { transform: translateY(80px) scale(.3); } to { transform: none; } }
 @keyframes vippe { 0%, 100% { rotate: -6deg; } 50% { rotate: 6deg; } }
@@ -664,7 +693,14 @@ button { font: inherit; color: inherit; }
 .quiz__valg:active:not([disabled]) { transform: translateY(2px); box-shadow: 0 2px 0 rgba(18, 21, 58, .22); }
 .quiz__bokstav { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--natt); color: var(--paere); font: 400 17px/1 var(--display); }
 .quiz__valg.valgt { background: #fff1c2; box-shadow: inset 0 0 0 3px var(--paere), 0 4px 0 rgba(18, 21, 58, .22); }
-.quiz__valg[disabled]:not(.valgt) { opacity: .5; cursor: default; }
+.quiz__valg[disabled]:not(.valgt):not(.feil) { opacity: .5; cursor: default; }
+.quiz__valg.sjekker { background: #fff1c2; box-shadow: inset 0 0 0 3px var(--paere), 0 4px 0 rgba(18, 21, 58, .22); animation: sjekker .9s ease-in-out infinite; }
+@keyframes sjekker { 50% { box-shadow: inset 0 0 0 3px var(--paere), 0 4px 0 rgba(18, 21, 58, .22), 0 0 0 4px rgba(255, 201, 60, .35); } }
+.quiz__valg.feil { background: #fbe3e3; border-color: var(--rod); color: #7a1f24; text-decoration: line-through; text-decoration-thickness: 2px; cursor: default; animation: rist .4s ease-in-out; }
+.quiz__valg.feil .quiz__bokstav { background: var(--rod); color: #fff; }
+.quiz__valg.riktig { background: #dff2e6; border-color: var(--gran, #1e6b45); box-shadow: inset 0 0 0 3px #3a9a68, 0 4px 0 rgba(18, 21, 58, .22); }
+.quiz__valg.riktig .quiz__bokstav { background: #1e6b45; color: #fff; }
+@keyframes rist { 20% { translate: -6px 0; } 40% { translate: 5px 0; } 60% { translate: -3px 0; } 80% { translate: 2px 0; } }
 .billett__quiz { margin: 10px 0 0; padding: 8px 10px; border-radius: 10px; background: rgba(18, 21, 58, .07); font-size: 14px; line-height: 1.35; text-align: left; }
 .billett__quiz p { margin: 0; }
 .billett__quiz--riktig { background: #e2f3e8; }
@@ -1738,7 +1774,7 @@ const FIGURDATA = {
    ========================================================================== */
 
 
-const KREVER_SERVER = 4; // versjonen av Kode.gs som denne nettsiden trenger
+const KREVER_SERVER = 5; // versjonen av Kode.gs som denne nettsiden trenger
 const CONFIG = Object.assign({ apiUrl: '', familie: 'Veen Rønnings' }, window.JULEKALENDER_CONFIG || {});
 const DEMO = !CONFIG.apiUrl;
 const REDUSERT = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1810,6 +1846,17 @@ const Lager = {
   sett(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* privat modus o.l. */ } },
 };
 
+/** Som Lager, men husker også i minnet, så det virker resten av besøket selv om nettleseren ikke lagrer noe. */
+const Minne = {
+  data: {},
+  hent(k, standard) {
+    const v = Lager.hent(k, null);
+    if (v !== null) return v;
+    return Object.prototype.hasOwnProperty.call(this.data, k) && this.data[k] !== null ? this.data[k] : standard;
+  },
+  sett(k, v) { this.data[k] = v; Lager.sett(k, v); },
+};
+
 function vibrer(m) { try { if (navigator.vibrate) navigator.vibrate(m); } catch (e) { /* ikke støttet */ } }
 
 /* ---------- Lyd (syntetisert, ingen lydfiler) ----------------------------- */
@@ -1875,6 +1922,9 @@ const Lyd = {
     });
   },
   telle() { this.tone(1200 + Math.random() * 300, 0.035, 'triangle', 0.05); },
+  tap() {
+    [392, 349.2, 311.1].forEach((f, i) => this.tone(f, 0.28, 'triangle', 0.09, i * 0.2));
+  },
 };
 
 /* ---------- Konfetti ------------------------------------------------------ */
@@ -1949,21 +1999,25 @@ const FjernApi = {
     return data;
   },
   status(k) { return this.kall({ action: 'status', k }); },
-  aapne(k, day, ekstra) { return this.kall({ action: 'open', k, day, answer: ekstra && ekstra.svar }); },
+  aapne(k, day, ekstra) { return this.kall({ action: 'open', k, day, answer: ekstra && ekstra.svar, attempt: ekstra && ekstra.forsok }); },
   quiz(k, day) { return this.kall({ action: 'quiz', k, day }); },
   nullstill(k, day) { return this.kall({ action: 'resetTest', k, day }); },
 };
 
 /* Demo: etterligner serveren i nettleseren, slik at siden kan prøves uten oppsett.
-   ?dag=8 viser hvordan kalenderen ser ut for en deltaker 8. desember. */
+   ?dag=8 viser hvordan kalenderen ser ut for en deltaker 8. desember, ?felles=8 for fellesbrukeren. */
 const DemoApi = (() => {
   const BELOP = Array.from({ length: ANTALL }, (_, i) => (i + 1) * 5);
   const KALENDER = STANDARD_KALENDER.slice();
   const p = new URLSearchParams(location.search);
   const hashDag = /^#dag-(\d+)$/.exec(location.hash || '');
-  const simDag = p.has('dag') ? begrens(parseInt(p.get('dag'), 10) || 0, 0, ANTALL)
-    : (hashDag ? begrens(parseInt(hashDag[1], 10), 0, ANTALL) : null);
-  const nokkel = `julekalender.demo.${simDag === null ? 'test' : 'dag' + simDag}`;
+  const hashFelles = /^#felles-(\d+)$/.exec(location.hash || '');
+  const fellesDag = p.has('felles') ? begrens(parseInt(p.get('felles'), 10) || 0, 0, ANTALL)
+    : (hashFelles ? begrens(parseInt(hashFelles[1], 10), 0, ANTALL) : null);
+  const erFelles = fellesDag !== null;
+  const simDag = erFelles ? fellesDag : (p.has('dag') ? begrens(parseInt(p.get('dag'), 10) || 0, 0, ANTALL)
+    : (hashDag ? begrens(parseInt(hashDag[1], 10), 0, ANTALL) : null));
+  const nokkel = `julekalender.demo.${erFelles ? 'felles' : (simDag === null ? 'test' : 'dag' + simDag)}`;
   // Samme regel som serveren: hver luke har et fast beløp, og julaften får det største
   function lagPlan(trekk) {
     const plan = Array(ANTALL).fill(null);
@@ -1999,16 +2053,27 @@ const DemoApi = (() => {
   }
   const lagre = () => Lager.sett(nokkel, tilstand);
   if (!planStemmer(tilstand.plan, tilstand.trekk)) { tilstand.plan = lagPlan(tilstand.trekk); lagre(); }
-  function quizResultat(day) {
+  function quizResultat(day, felles) {
     const q = QUIZ_RESERVE[(day - 1) % QUIZ_RESERVE.length];
-    const valgt = 'ABCD'.indexOf(((tilstand.quiz || {})[day] || '').toUpperCase());
-    const riktig = valgt === q.r;
+    const valgt = felles ? q.r : 'ABCD'.indexOf(((tilstand.quiz || {})[day] || '').toUpperCase());
+    const forsok = felles ? null : ((tilstand.quizForsok || {})[day] || 1);
     return {
       answer: valgt >= 0 ? 'ABCD'[valgt] : null, answerText: valgt >= 0 ? q.a[valgt] : '',
-      correct: 'ABCD'[q.r], correctText: q.a[q.r], isCorrect: riktig, explanation: q.f || '', rightNames: riktig ? ['Demo'] : [],
+      correct: 'ABCD'[q.r], correctText: q.a[q.r], isCorrect: valgt === q.r, explanation: q.f || '',
+      attempts: forsok, firstTryNames: forsok === 1 ? ['Demo'] : [],
     };
   }
+  /** Quizluker åpnes bare med riktig svar. Gir true hvis svaret er riktig. */
+  function sjekkQuiz(day, ekstra) {
+    const q = QUIZ_RESERVE[(day - 1) % QUIZ_RESERVE.length];
+    return 'ABCD'.indexOf(String((ekstra && ekstra.svar) || '').toUpperCase()) === q.r;
+  }
+  function statusFelles() {
+    const days = KALENDER.map((type, i) => ({ day: i + 1, type: i + 1 <= simDag ? type : null, opened: false, amount: null }));
+    return { ok: true, name: 'Demo', isTest: false, isShared: true, demo: true, year: 2026, openDay: simDag, beforeStart: simDag === 0, closed: false, opensAt: 0, now: '2026-12-01 12:00', days, total: 0 };
+  }
   function status() {
+    if (erFelles) return statusFelles();
     const erTest = simDag === null;
     const openDay = erTest ? ANTALL : simDag;
     let total = 0;
@@ -2031,9 +2096,19 @@ const DemoApi = (() => {
     },
     async aapne(k, day, ekstra) {
       await vent(tilfeldig(450, 1100));
+      if (erFelles) {
+        if (day > simDag) throw new ApiFeil(`Luke ${day} åpner ${day}. desember.`, 'IKKE_AAPEN');
+        if (KALENDER[day - 1] === 'quiz' && !sjekkQuiz(day, ekstra)) return { ok: true, day, wrong: true };
+        const svar = { ok: true, day, type: KALENDER[day - 1], shared: true, status: statusFelles() };
+        if (KALENDER[day - 1] === 'quiz') svar.quiz = quizResultat(day, true);
+        return svar;
+      }
       if (!tilstand.trekk[day] && KALENDER[day - 1] === 'quiz') {
+        tilstand.quizForsok = tilstand.quizForsok || {};
+        tilstand.quizForsok[day] = (tilstand.quizForsok[day] || 0) + 1;
+        if (!sjekkQuiz(day, ekstra)) { lagre(); return { ok: true, day, wrong: true }; }
         tilstand.quiz = tilstand.quiz || {};
-        tilstand.quiz[day] = ekstra && ekstra.svar ? String(ekstra.svar) : '';
+        tilstand.quiz[day] = String(ekstra.svar).toUpperCase();
       }
       if (!tilstand.trekk[day]) {
         if (simDag !== null && day > simDag) throw new ApiFeil(`Luke ${day} åpner ${day}. desember.`, 'IKKE_AAPEN');
@@ -2052,7 +2127,11 @@ const DemoApi = (() => {
     async nullstill(k, day) {
       await vent(200);
       // planen beholdes, så luken gir samme beløp neste gang
-      if (day) { delete tilstand.trekk[day]; if (tilstand.quiz) delete tilstand.quiz[day]; } else { tilstand.trekk = {}; tilstand.quiz = {}; }
+      if (day) {
+        delete tilstand.trekk[day];
+        if (tilstand.quiz) delete tilstand.quiz[day];
+        if (tilstand.quizForsok) delete tilstand.quizForsok[day];
+      } else { tilstand.trekk = {}; tilstand.quiz = {}; tilstand.quizForsok = {}; }
       lagre();
       return status();
     },
@@ -2576,6 +2655,18 @@ function gevinstFigur(n, antall) {
   return figurDrakt({ hvem: 'hun', variant: dagensVariant(n, 'hun'), drakt: dagensKostyme(n, 'hun'), klasse: 'jubel' });
 }
 
+/** Figuren på «Nesten!»-kortet. De to bytter på, med egne bilder hvis de finnes. */
+function tapFigur(nr) {
+  const forst = nr % 2 ? 'hun' : 'han';
+  const rekke = [`${forst}-prov-igjen`, `${forst === 'hun' ? 'han' : 'hun'}-prov-igjen`];
+  const replikk = { 'han-prov-igjen': 'Oi!', 'hun-prov-igjen': 'Prøv igjen!' };
+  for (const navn of rekke) {
+    if (helfigur(navn)) return { figur: figurBilde(navn, 'figur-tap'), replikk: replikk[navn] };
+  }
+  if (helfigur('hun-ikke-enna')) return { figur: figurBilde('hun-ikke-enna', 'figur-tap'), replikk: 'Ikke denne gangen!' };
+  return { figur: figurFoto({ bilde: 'hun-armer', hatter: ['nisselue'] }), replikk: 'Ikke denne gangen!' };
+}
+
 function snakkeboble(tekst, klasse = '') {
   const el = document.createElement('div');
   el.className = `snakkeboble ${klasse}`;
@@ -2583,10 +2674,11 @@ function snakkeboble(tekst, klasse = '') {
   return el;
 }
 
-/* Lykkehjul: felt med gevinst og morsomme nitter. Hjulet lander alltid på gevinst,
-   gjerne så vidt forbi en nitte. Vertskapet (dagens kostymer) jubler når det stopper. */
+/* Lykkehjul: felt med gevinst og morsomme nitter. Hjulet lander på gevinst på det forhåndstrukne
+   vinnerforsøket (senest tredje snurr), ellers på en nitte. Vertskapet jubler når det blir gevinst. */
 SPILL.hjul = {
   tittel: 'Lykkehjul',
+  flaks: 3,
   tekst: 'Snurr hjulet! Trykk på knappen eller sveip over hjulet.',
   start(ctx) {
     const N = 10;
@@ -2661,7 +2753,8 @@ SPILL.hjul = {
       ctx.tekst('Det snurrer …');
       vertV.classList.add('dupp');
       vertH.classList.add('dupp');
-      const g = velg([0, 2, 4, 6, 8]);
+      const g = ctx.vinner ? velg([0, 2, 4, 6, 8]) : velg([1, 3, 5, 7, 9]);
+      if (ctx.vinner) ctx.forbered();
       const a = (g + 1) * SEG - tilfeldig(0.1, 0.3) * SEG; // lander så vidt inn i gevinstfeltet
       const start = rot;
       const min = start + 360 * (REDUSERT ? 1 : 5);
@@ -2687,12 +2780,18 @@ SPILL.hjul = {
       skive.classList.add('vunnet');
       vertV.classList.remove('dupp');
       vertH.classList.remove('dupp');
+      if (g % 2) {
+        const navn = { Ullsokker: 'ullsokker', 'Nesten!': '«Nesten!»', Kull: 'kull', 'Et eple': 'et eple', Grøt: 'grøt' }[nitter[(g - 1) / 2]];
+        ctx.tekst(`Hjulet stoppet på ${navn}.`);
+        setTimeout(() => ctx.tapt(`Hjulet stoppet på ${navn}.`), REDUSERT ? 300 : 900);
+        return;
+      }
       vertV.classList.add('jubel');
       vertH.classList.add('jubel');
       Lyd.pop();
       vibrer([20, 30, 20]);
       ctx.tekst('Gevinst!');
-      setTimeout(() => { if (ctx.aktiv()) ctx.vunnet(); }, REDUSERT ? 300 : 1400);
+      setTimeout(() => ctx.vunnet(), REDUSERT ? 300 : 800);
     }
 
     // Sveip over hjulet for å snurre
@@ -2709,9 +2808,11 @@ SPILL.hjul = {
 };
 
 /* Skrapelodd med symboler: tre like vinner. Blant symbolene er de to personene
-   med dagens luer. Én av dem titter over kanten og jubler når loddet vinner. */
+   med dagens luer. Én av dem titter over kanten og jubler når loddet vinner.
+   Vinnerloddet kommer på et tilfeldig forsøk, senest det femte. */
 SPILL.skrapelodd = {
   tittel: 'Skrapelodd',
+  flaks: 5,
   tekst: 'Skrap fram tre like symboler med fingeren.',
   start(ctx) {
     const dag = ctx.dag;
@@ -2722,8 +2823,15 @@ SPILL.skrapelodd = {
     });
     const ansikter = symboler.slice(-2);
     const vinner = Math.random() < 0.5 ? velg(ansikter) : velg(symboler.slice(0, 8));
-    const andre = stokk(symboler.filter((s) => s !== vinner)).slice(0, 3);
-    const rekke = stokk([vinner, vinner, vinner, ...andre, ...andre]);
+    let rekke;
+    if (ctx.vinner) {
+      const andre = stokk(symboler.filter((s) => s !== vinner)).slice(0, 3);
+      rekke = stokk([vinner, vinner, vinner, ...andre, ...andre]);
+    } else {
+      // nitte: aldri mer enn to like
+      const fem = stokk(symboler.slice()).slice(0, 5);
+      rekke = stokk([...fem.slice(0, 4), ...fem.slice(0, 4), fem[4]]);
+    }
 
     const titterHvem = dag % 2 ? 'hun' : 'han';
     const titterHatt = dagensHatt(dag, titterHvem);
@@ -2827,6 +2935,7 @@ SPILL.skrapelodd = {
       g.fillRect((i % 3) * cw - 1, Math.floor(i / 3) * ch - 1, cw + 2, ch + 2);
       g.restore();
       felter[i].classList.add('avdekket');
+      if (ctx.vinner) ctx.forbered();
       if (!stille) { Lyd.pop(); vibrer(10); }
     }
 
@@ -2849,8 +2958,21 @@ SPILL.skrapelodd = {
         }
         if (tomme / alle > 0.45) avdekk(i);
       }
+      if (!ctx.vinner) {
+        if (avdekket.size === 9) nitte();
+        return;
+      }
       const vinnere = rekke.map((s, i) => (s === vinner ? i : -1)).filter((i) => i >= 0);
       if (vinnere.every((i) => avdekket.has(i))) seier(vinnere);
+    }
+
+    function nitte() {
+      if (ferdig) return;
+      ferdig = true;
+      alt.disabled = true;
+      felter.forEach((f) => f.classList.add('dempet'));
+      ctx.tekst('Ingen tre like denne gangen.');
+      setTimeout(() => ctx.tapt('Ingen tre like på dette loddet.'), REDUSERT ? 300 : 900);
     }
 
     async function skrapAlt() {
@@ -2875,7 +2997,7 @@ SPILL.skrapelodd = {
       Lyd.vinn();
       vibrer([20, 40, 20]);
       ctx.tekst('Tre like! Gevinst!');
-      setTimeout(() => { if (ctx.aktiv()) ctx.vunnet(); }, REDUSERT ? 300 : 1500);
+      setTimeout(() => ctx.vunnet(), REDUSERT ? 300 : 900);
     }
 
     // Tegn på nytt bare når bredden faktisk endres (ikke når adresselinja på mobil skjules)
@@ -2891,9 +3013,11 @@ SPILL.skrapelodd = {
 };
 
 /* Enarmet banditt: tre hjul med julesymboler og de to personenes ansikter.
-   Hjulene stopper ett etter ett – det siste litt etter de andre – og det blir alltid tre like. */
+   Hjulene stopper ett etter ett – det siste litt etter de andre. Tre like kommer på det
+   forhåndstrukne vinnerforsøket (senest fjerde trekk); ellers stopper det gjerne på to like. */
 SPILL.banditt = {
   tittel: 'Enarmet banditt',
+  flaks: 4,
   tekst: 'Dra spaken ned, eller trykk på knappen.',
   start(ctx) {
     const dag = ctx.dag;
@@ -2904,6 +3028,10 @@ SPILL.banditt = {
       symboler.push({ id: hvem, lag: () => figurHode({ hvem, variant: dagensVariant(dag + i, hvem), hatt, nese: hatt === 'gevir', tett: true, klasse: 'symbol symbol--ansikt' }) });
     });
     const vinner = Math.random() < 0.55 ? velg(symboler.slice(-2)) : velg(symboler.slice(0, 6));
+    let utfall = [vinner, vinner, vinner];
+    if (!ctx.vinner) {
+      utfall = Math.random() < 0.7 ? [vinner, vinner, velg(symboler.filter((x) => x !== vinner))] : stokk(symboler).slice(0, 3);
+    }
     const RUNDER = 7;
     const K = symboler.length;
 
@@ -2946,6 +3074,7 @@ SPILL.banditt = {
       knapp.disabled = true;
       Lyd.start();
       ctx.tekst('Hjulene snurrer …');
+      if (ctx.vinner) ctx.forbered();
       spak.classList.add('dratt');
       Lyd.klonk();
       vibrer(15);
@@ -2953,7 +3082,7 @@ SPILL.banditt = {
       H = H || vindu.querySelector('.celle').offsetHeight;
       const varigheter = REDUSERT ? [400, 600, 800] : [1500, 2300, 3700];
       await Promise.all(hjulRader.map((h, i) => {
-        const indeks = h.rekke.indexOf(vinner);
+        const indeks = h.rekke.indexOf(utfall[i]);
         const mal = (RUNDER - 2) * K + indeks;
         const start = h.pos;
         let sistP = start;
@@ -2973,7 +3102,11 @@ SPILL.banditt = {
         });
       }));
       if (stoppet) return;
-      seier();
+      if (ctx.vinner) { seier(); return; }
+      stoppet = true;
+      const tekst = utfall[0] === utfall[1] ? 'Bare to like denne gangen.' : 'Ingen like denne gangen.';
+      ctx.tekst(tekst);
+      setTimeout(() => ctx.tapt(tekst), REDUSERT ? 300 : 900);
     }
 
     function seier() {
@@ -2988,7 +3121,7 @@ SPILL.banditt = {
         Lyd.mynt(i * 0.07);
       }
       vibrer([20, 30, 20, 30, 20]);
-      setTimeout(() => { if (ctx.aktiv()) ctx.vunnet(); }, REDUSERT ? 300 : 1700);
+      setTimeout(() => ctx.vunnet(), REDUSERT ? 300 : 1100);
     }
 
     // Dra spaken ned med fingeren
@@ -3008,10 +3141,19 @@ SPILL.banditt = {
   },
 };
 
-/* Velg en pakke: tre pakker blandes, og den du velger har alltid gevinsten.
-   Når lokket spretter av, hopper en av dem ut som en kasse-klovn med dagens lue. */
+/* Velg en pakke: tre pakker blandes. På det forhåndstrukne vinnerforsøket (senest det tredje) har pakken
+   du velger gevinsten, og en av dem hopper ut som en kasse-klovn med dagens lue. Ellers er det ullsokker eller kull. */
+const NITTER_PAKKE = {
+  ullsokker: `<svg viewBox="0 0 60 72" aria-hidden="true"><path d="M17 4 L39 4 L39 40 C39 47 45 51 51 53 C58 56 58 67 49 67 L21 67 C10 67 8 56 13 48 L17 40 Z" fill="#c8202a" stroke="#231a1a" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M17 4 L39 4 L39 15 L17 15 Z M17 24 L39 24 L39 31 L17 31 Z" fill="#fbf6ee" stroke="#231a1a" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M45 52 C52 55 56 60 52 66" fill="none" stroke="#fbf6ee" stroke-width="4" stroke-linecap="round"/></svg>`,
+  kull: `<svg viewBox="0 0 60 50" aria-hidden="true"><path d="M8 34 C3 24 12 14 22 16 C26 5 40 6 44 16 C54 14 60 27 52 34 C50 44 38 46 30 42 C22 47 10 44 8 34 Z" fill="#2a2626" stroke="#000" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M18 25 L25 22 M35 19 L40 23 M28 32 L33 34" stroke="#6b6666" stroke-width="3" stroke-linecap="round"/></svg>`,
+};
+
 SPILL.velgpakke = {
   tittel: 'Velg en pakke',
+  flaks: 3,
   tekst: 'Følg med når pakkene blandes, og velg én.',
   start(ctx) {
     const dag = ctx.dag;
@@ -3077,6 +3219,7 @@ SPILL.velgpakke = {
     async function velgPakke(i) {
       if (ferdig) return;
       ferdig = true;
+      if (ctx.vinner) ctx.forbered();
       pakker.forEach((p, j) => { p.disabled = true; if (j !== i) p.classList.add('bort'); });
       const valgt = pakker[i];
       valgt.classList.add('valgt');
@@ -3088,6 +3231,15 @@ SPILL.velgpakke = {
       valgt.classList.remove('rister');
       valgt.classList.add('apnet');
       Lyd.pop();
+      if (!ctx.vinner) {
+        const hva = Math.random() < 0.5 ? 'ullsokker' : 'kull';
+        const nitte = el('div', { class: 'nitte', html: NITTER_PAKKE[hva] });
+        valgt.append(nitte);
+        setTimeout(() => nitte.append(snakkeboble(hva === 'kull' ? 'Kull!' : 'Ullsokker!', 'klovn__boble')), 380);
+        ctx.tekst(hva === 'kull' ? 'Bare kull i denne pakken.' : 'Bare ullsokker i denne pakken.');
+        setTimeout(() => ctx.tapt(hva === 'kull' ? 'Pakken din inneholdt kull.' : 'Pakken din inneholdt ullsokker.'), REDUSERT ? 300 : 1300);
+        return;
+      }
       // kasse-klovnen
       const hvem = dag % 2 ? 'han' : 'hun';
       const hatt = dagensHatt(dag, hvem);
@@ -3099,7 +3251,7 @@ SPILL.velgpakke = {
       vibrer([15, 25, 15]);
       setTimeout(() => klovn.append(snakkeboble('Overraskelse!', 'klovn__boble')), 380);
       ctx.tekst('Gevinst i pakken!');
-      setTimeout(() => { if (ctx.aktiv()) ctx.vunnet(); }, REDUSERT ? 300 : 1700);
+      setTimeout(() => ctx.vunnet(), REDUSERT ? 300 : 1100);
     }
     const vedEndring = () => { steg = rad.offsetWidth / 3; plasser(); };
     window.addEventListener('resize', vedEndring);
@@ -3107,10 +3259,11 @@ SPILL.velgpakke = {
   },
 };
 
-/* Plinko: en julekule (med et kjent ansikt) slippes gjennom pinnene og havner alltid
-   i et gevinstfelt. Den andre titter fram nede i hjørnet og jubler. */
+/* Plinko: en julekule (med et kjent ansikt) slippes gjennom pinnene. På det forhåndstrukne vinnerforsøket
+   (senest tredje slipp) havner den i et gevinstfelt, og den andre titter fram og jubler. Ellers i et tomt felt. */
 SPILL.plinko = {
   tittel: 'Plinko',
+  flaks: 3,
   tekst: 'Flytt kula dit du vil, og slipp den.',
   start(ctx) {
     const dag = ctx.dag;
@@ -3200,7 +3353,7 @@ SPILL.plinko = {
     hoyre.setAttribute('aria-label', 'Flytt kula til høyre');
 
     function lagBane() {
-      const mulige = [0, 4, 8, 12, 16].filter((m) => Math.abs(m - p0) <= RADER);
+      const mulige = (ctx.vinner ? [0, 4, 8, 12, 16] : [2, 6, 10, 14]).filter((m) => Math.abs(m - p0) <= RADER);
       for (let forsok = 0; forsok < 400; forsok++) {
         const mal = velg(mulige);
         const hoyreSteg = (RADER + (mal - p0)) / 2;
@@ -3223,7 +3376,8 @@ SPILL.plinko = {
       [venstre, knapp, hoyre].forEach((b) => { b.disabled = true; });
       Lyd.start();
       ctx.tekst('Der går den …');
-      const bane = lagBane() || [8, 7, 8, 7, 8, 7, 8, 7, 8];
+      if (ctx.vinner) ctx.forbered();
+      const bane = lagBane() || (ctx.vinner ? [8, 7, 8, 7, 8, 7, 8, 7, 8] : [8, 9, 10, 9, 10, 11, 10, 11, 10]);
       const fart = REDUSERT ? 0.35 : 1;
       // fritt fall til første pinne
       const y0 = Y(0) - PINNE - KULE;
@@ -3248,19 +3402,25 @@ SPILL.plinko = {
       Lyd.klonk();
       await animer(220, (e) => settKule(X(bane[RADER]), 412 + 6 * Math.sin(Math.PI * e)));
       svg.querySelector(`.spor[data-k="${k}"]`).classList.add('lyser');
+      if (k % 2) {
+        ctx.tekst('Kula havnet i et tomt felt.');
+        setTimeout(() => ctx.tapt('Kula havnet i et tomt felt.'), REDUSERT ? 300 : 900);
+        return;
+      }
       titter.classList.add('jubel');
       titter.append(snakkeboble('Gevinst!', 'plinko__boble snakkeboble--hoyre'));
       Lyd.pop();
       vibrer([20, 30, 20]);
       ctx.tekst('Rett i gevinstfeltet!');
-      setTimeout(() => { if (ctx.aktiv()) ctx.vunnet(); }, REDUSERT ? 300 : 1400);
+      setTimeout(() => ctx.vunnet(), REDUSERT ? 300 : 800);
     }
     return { stopp() { stoppet = true; } };
   },
 };
 
 /* Reinsdyrløp: fire reinsdyr med ryttere (de to i dagens kostymer og to fjøsnisser).
-   Reinsdyret du velger, vinner alltid – gjerne med et nesehår. */
+   På det forhåndstrukne vinnerforsøket (senest tredje løp) vinner reinsdyret du velger, gjerne med et nesehår.
+   Ellers kommer et annet først, rett foran ditt. */
 const REIN_BEN = (x, klasse) => `<g class="ben ${klasse}" style="transform-origin:${x}px 60px">
   <path d="M${x - 4} 58 L${x - 5} 82 L${x + 4} 82 L${x + 5} 58 Z" fill="${FARGE.brun}" stroke="${FARGE.strek}" stroke-width="2.4" stroke-linejoin="round"/>
   <rect x="${x - 6}" y="80" width="12" height="6" rx="2" fill="${FARGE.brunMork}" stroke="${FARGE.strek}" stroke-width="2"/></g>`;
@@ -3296,6 +3456,7 @@ function fjosnisseSvg(lue) {
 
 SPILL.reinsdyr = {
   tittel: 'Reinsdyrløp',
+  flaks: 3,
   tekst: 'Velg reinsdyret ditt, og start løpet.',
   start(ctx) {
     const dag = ctx.dag;
@@ -3362,6 +3523,7 @@ SPILL.reinsdyr = {
       knapp.disabled = true;
       Lyd.start();
       ctx.tekst('Gjør dere klare …');
+      if (ctx.vinner) ctx.forbered();
       for (const t of ['3', '2', '1', 'Kjør!']) {
         nedtelling.textContent = t;
         nedtelling.classList.remove('vis');
@@ -3377,10 +3539,12 @@ SPILL.reinsdyr = {
       const varighet = REDUSERT ? 1.8 : 6.4;
       const tider = spor.map(() => varighet + tilfeldig(0, 0.7));
       const profiler = spor.map(() => fartsprofil(false));
-      const andre = tider.filter((_, i) => i !== valgt);
-      tider[valgt] = Math.min(...andre) - 0.07;
+      const vinnerIdx = ctx.vinner ? valgt : velg(spor.map((_, i) => i).filter((i) => i !== valgt));
+      const andre = tider.filter((_, i) => i !== vinnerIdx);
+      tider[vinnerIdx] = Math.min(...andre) - 0.07;
+      if (!ctx.vinner) tider[valgt] = tider[vinnerIdx] + tilfeldig(0.05, 0.14); // rett bak vinneren
       // Den valgte skal ikke lede halvveis – spenningen skal vare
-      for (let forsok = 0; forsok < 60; forsok++) {
+      for (let forsok = 0; ctx.vinner && forsok < 60; forsok++) {
         const p = fartsprofil(true);
         const midt = hentP(p, (varighet / 2) / tider[valgt]);
         const best = Math.max(...spor.map((_, i) => (i === valgt ? 0 : hentP(profiler[i], (varighet / 2) / tider[i]))));
@@ -3401,7 +3565,7 @@ SPILL.reinsdyr = {
             const p = u < 1 ? hentP(profiler[i], u) : 1 + Math.min(0.08, (t - tider[i]) * 0.06);
             s.ekvipasje.style.transform = `translateX(${(p * malX).toFixed(1)}px)`;
           });
-          if (!malfoto && t >= tider[valgt]) {
+          if (!malfoto && t >= tider[vinnerIdx]) {
             malfoto = true;
             blits.classList.add('blink');
             Lyd.stoy(0.12, 0.2, 5000);
@@ -3412,20 +3576,26 @@ SPILL.reinsdyr = {
       });
       if (stoppet) return;
       lop.classList.remove('i-gang');
-      const vinner = spor[valgt];
+      const vinner = spor[vinnerIdx];
       vinner.knapp.classList.add('vinner');
-      vinner.rytter.classList.add('jubel');
       vinner.knapp.append(el('span', { class: 'malfoto', text: 'Målfoto' }));
+      if (!ctx.vinner) {
+        ctx.tekst(`${vinner.navn} kom først, rett foran ${spor[valgt].navn}.`);
+        setTimeout(() => ctx.tapt(`${vinner.navn} kom først, rett foran ${spor[valgt].navn}.`), REDUSERT ? 300 : 1000);
+        return;
+      }
+      vinner.rytter.classList.add('jubel');
       ctx.tekst(`${vinner.navn} vant med et nesehår!`);
       Lyd.pop();
       vibrer([20, 30, 20]);
-      setTimeout(() => { if (ctx.aktiv()) ctx.vunnet(); }, REDUSERT ? 300 : 1500);
+      setTimeout(() => ctx.vunnet(), REDUSERT ? 300 : 900);
     }
     return { stopp() { stoppet = true; } };
   },
 };
 
-/* Memory: finn seks par. Fire av parene er de to personene med ulik hodepynt. */
+/* Memory: finn seks par på høyst 14 trekk (fire trekk ekstra for hvert nye forsøk, og fritt fra femte forsøk).
+   Fire av parene er de to personene med ulik hodepynt. */
 SPILL.memory = {
   tittel: 'Memory',
   tekst: 'Snu to og to kort, og finn alle parene.',
@@ -3443,6 +3613,9 @@ SPILL.memory = {
     ];
     const kortstokk = stokk([...motiver, ...motiver]);
     let forsok = 0;
+    const MAKS = ctx.sikker ? Infinity : 14 + 4 * ctx.hjelp;
+    const igjen = () => (MAKS === Infinity ? '' : ` ${MAKS - forsok} trekk igjen.`);
+    if (MAKS !== Infinity) ctx.tekst(`Finn alle seks parene på ${MAKS} trekk.`);
     let apne = [];
     let funnet = 0;
     let laast = false;
@@ -3470,11 +3643,13 @@ SPILL.memory = {
         setTimeout(() => { a.el.classList.add('funnet'); b.el.classList.add('funnet'); Lyd.pop(); vibrer(12); }, 250);
         apne = [];
         funnet++;
-        ctx.tekst(`Par! ${funnet} av 6 funnet.`);
-        if (funnet === 6) ferdig();
+        if (funnet === 6) { ferdig(); return; }
+        ctx.tekst(`Par! ${funnet} av 6 funnet.${igjen()}`);
+        if (forsok >= MAKS) tomForTrekk();
       } else {
         laast = true;
-        ctx.tekst(`Ikke likt. Forsøk nr. ${forsok}.`);
+        ctx.tekst(`Ikke likt.${igjen()}`);
+        if (forsok >= MAKS) { tomForTrekk(); return; }
         setTimeout(() => {
           a.el.classList.remove('snudd');
           b.el.classList.remove('snudd');
@@ -3484,11 +3659,18 @@ SPILL.memory = {
       }
     }
 
+    function tomForTrekk() {
+      stoppet = true;
+      ctx.tekst(`Trekkene er brukt opp. Du fant ${funnet} av 6 par.`);
+      setTimeout(() => ctx.tapt(`Du fant ${funnet} av 6 par på ${MAKS} trekk.`), REDUSERT ? 300 : 1000);
+    }
+
     function ferdig() {
       stoppet = true;
-      ctx.tekst(`Alle parene på ${forsok} forsøk!`);
+      ctx.forbered();
+      ctx.tekst(`Alle parene på ${forsok} trekk!`);
       kort.forEach((k, i) => setTimeout(() => k.el.classList.add('bolge'), i * 60));
-      setTimeout(() => { if (ctx.aktiv()) ctx.vunnet(); }, REDUSERT ? 300 : 1500);
+      setTimeout(() => ctx.vunnet(), REDUSERT ? 300 : 1000);
     }
     return { stopp() { stoppet = true; } };
   },
@@ -3571,6 +3753,7 @@ SPILL.pakkeapning = {
     }, true);
 
     async function aapne() {
+      ctx.forbered(); // julaften gir alltid gevinst
       ferdig = true;
       knapp.disabled = true;
       gave.classList.add('band-borte');
@@ -3593,14 +3776,14 @@ SPILL.pakkeapning = {
       await vent(REDUSERT ? 50 : 700);
       figurer.forEach((f) => f.classList.add('jubel'));
       ctx.tekst('God jul!');
-      setTimeout(() => { if (ctx.aktiv()) ctx.vunnet(); }, REDUSERT ? 300 : 1900);
+      setTimeout(() => ctx.vunnet(), REDUSERT ? 300 : 1300);
     }
     return { stopp() { stoppet = true; ferdig = true; } };
   },
 };
 
-/* Nissejakt: nisser – og dere to – spretter opp av pipene på taket. Trykk på åtte av dem.
-   Ingen kan tape: de som ikke blir truffet, dukker bare ned igjen. */
+/* Nissejakt: nisser – og dere to – spretter opp av pipene på taket. Trykk på åtte av dem før tre slipper unna.
+   De står lenger oppe for hvert nye forsøk, og fra femte forsøk kan ingen slippe unna. */
 function nisseHodeSvg() {
   return `<svg viewBox="0 0 100 100" aria-hidden="true" overflow="visible">
     <ellipse cx="50" cy="60" rx="26" ry="22" fill="${FARGE.hud}" ${STREK}/>
@@ -3618,7 +3801,7 @@ function nisseHodeSvg() {
 
 SPILL.nissejakt = {
   tittel: 'Nissejakt',
-  tekst: 'Trykk på dem som spretter opp av pipene. Du trenger åtte treff.',
+  tekst: 'Trykk på dem som spretter opp av pipene. Du trenger åtte treff før tre slipper unna.',
   start(ctx) {
     const MAAL = 8;
     const dag = ctx.dag;
@@ -3641,7 +3824,10 @@ SPILL.nissejakt = {
     ctx.scene.append(el('div', { class: 'jakt' }, el('div', { class: 'jakt__teller', 'aria-hidden': 'true' }, ...prikker), tak));
 
     let antallTreff = 0;
+    let unna = 0;
+    const MAKS_UNNA = 3;
     let ferdig = false;
+    const visStatus = () => ctx.tekst(`Treff: ${antallTreff} av ${MAAL}.` + (ctx.sikker ? '' : ` Slapp unna: ${unna} av ${MAKS_UNNA}.`));
     let startet = false;
     let loopTid = null;
 
@@ -3657,7 +3843,21 @@ SPILL.nissejakt = {
       p.figur.tabIndex = 0;
       p.oppe = true;
       p.ledig = false;
-      p.tid = setTimeout(() => skjul(p), Math.max(850, 1350 - antallTreff * 55));
+      // de blir stående lenger oppe for hvert nye forsøk
+      const opp = Math.max(850 + 220 * ctx.hjelp, 1350 + 260 * ctx.hjelp - antallTreff * 55);
+      p.tid = setTimeout(() => slapp(p), opp);
+    }
+
+    function slapp(p) {
+      skjul(p);
+      if (ferdig || !startet || ctx.sikker) return;
+      unna += 1;
+      if (unna < MAKS_UNNA) { visStatus(); return; }
+      ferdig = true;
+      clearTimeout(loopTid);
+      pipene.forEach((q) => skjul(q, true));
+      ctx.tekst('Tre slapp unna.');
+      setTimeout(() => ctx.tapt(`Tre slapp unna etter ${antallTreff} treff.`), REDUSERT ? 300 : 800);
     }
 
     function skjul(p, straks = false) {
@@ -3693,11 +3893,12 @@ SPILL.nissejakt = {
         ferdig = true;
         clearTimeout(loopTid);
         pipene.forEach((q) => { if (q !== p) skjul(q, true); });
+        ctx.forbered();
         ctx.tekst('Du fikk alle åtte!');
         Lyd.mynt(0.1);
-        setTimeout(() => { if (ctx.aktiv()) ctx.vunnet(); }, REDUSERT ? 300 : 1200);
+        setTimeout(() => ctx.vunnet(), REDUSERT ? 300 : 800);
       } else {
-        ctx.tekst(`Treff: ${antallTreff} av ${MAAL}`);
+        visStatus();
       }
     }
 
@@ -3706,7 +3907,7 @@ SPILL.nissejakt = {
       startet = true;
       knapp.remove();
       Lyd.start();
-      ctx.tekst(`Treff: 0 av ${MAAL}`);
+      visStatus();
       loop();
     });
     return { stopp() { ferdig = true; clearTimeout(loopTid); pipene.forEach((p) => clearTimeout(p.tid)); } };
@@ -3794,6 +3995,9 @@ SPILL.skihopp = {
     let trykket = null;
     let ferdig = false;
 
+    // hopp forbi K-punktet for å vinne; det flyttes nærmere for hvert nye forsøk, og fra femte forsøk holder alt
+    const K = ctx.sikker ? 0 : Math.max(78, 100 - 8 * ctx.hjelp);
+    if (K) ctx.tekst(`Trykk «Hopp!» rett før kanten, og hopp minst ${K} meter.`);
     const knappStart = ctx.knapp('Start', kjor);
     const knappHopp = ctx.knapp('Hopp!', hopp);
     knappHopp.disabled = true;
@@ -3837,6 +4041,8 @@ SPILL.skihopp = {
       // timing: best rett før kanten
       const kvalitet = trykket === null ? 0.12 : begrens((trykket - 0.35) / 0.45, 0.25, 1);
       const meter = Math.round((70 + 58 * kvalitet + tilfeldig(-2.5, 2.5)) * 2) / 2;
+      const klarte = meter >= K;
+      if (klarte) ctx.forbered();
       const fra = innsats.getPointAtLength(Li);
       const til = punktFor(meter);
       const hoyde = 16 + 26 * kvalitet;
@@ -3875,17 +4081,23 @@ SPILL.skihopp = {
       }, ease.utKubisk);
       const tekst = `${String(meter).replace('.', ',')} m`;
       resultat.innerHTML = `<g transform="translate(${(til.x - 10).toFixed(1)} ${(til.y - 34).toFixed(1)})"><rect x="-34" y="-17" width="68" height="26" rx="8" fill="${FARGE.gull}" ${STREK}/><text class="hopp__lengde" x="0" y="2">${tekst}</text></g>`;
+      if (!klarte) {
+        ctx.tekst(`${tekst}. Det holdt ikke helt.`);
+        setTimeout(() => ctx.tapt(`Hoppet ble ${tekst}. Du trengte ${K} meter.`), REDUSERT ? 300 : 1000);
+        return;
+      }
       ctx.tekst(meter >= 115 ? `${tekst}! Bakkerekord!` : `${tekst}! Fint hopp!`);
       Lyd.mynt();
-      setTimeout(() => { if (ctx.aktiv()) ctx.vunnet(); }, REDUSERT ? 300 : 1500);
+      setTimeout(() => ctx.vunnet(), REDUSERT ? 300 : 900);
     }
 
     return { stopp() { ferdig = true; } };
   },
 };
 
-/* Snøballkrig: kast snøballer og velt alle fem nisseluene på snømuren.
-   Trykk på en lue, eller sveip oppover mot den. */
+/* Snøballkrig: kast snøballer og velt alle fem nisseluene på snømuren med åtte snøballer.
+   Luene vugger fra side til side, så det gjelder å treffe tidspunktet. De vugger saktere for hvert nye
+   forsøk, og står stille fra femte forsøk. Trykk på en lue, eller sveip oppover mot den. */
 function snoLueSvg() {
   // lue med bremmens midtpunkt i (0,0)
   return `<path d="M-20 -8 C-14 -26 -6 -44 4 -54 C10 -40 16 -24 20 -8 Z" fill="${FARGE.rod}" ${STREK_TYKK}/>
@@ -3950,6 +4162,20 @@ SPILL.snoballkrig = {
     let veltet = 0;
     let kaster_ = false;
     let ferdig = false;
+    let baller = 8;
+    // luene vugger: sving i viewBox-enheter, fart i radianer per sekund
+    const sving = ctx.sikker || REDUSERT ? 0 : 22;
+    const fart = Math.max(0.9, 2.6 - 0.45 * ctx.hjelp);
+    const fase = XS.map(() => Math.random() * Math.PI * 2);
+    const t0 = performance.now();
+    const posX = (i) => XS[i] + sving * Math.sin(fart * ((performance.now() - t0) / 1000) + fase[i]);
+    const iLufta = new Set(); // luer som er på vei ned
+    (function vugg() {
+      if (ferdig || !ctx.aktiv()) return;
+      luer.forEach((g, i) => { if (staar[i] && !iLufta.has(i)) g.setAttribute('transform', `translate(${posX(i).toFixed(1)} ${MUR + 2})`); });
+      requestAnimationFrame(vugg);
+    })();
+    ctx.tekst(`Velt alle fem luene. Du har ${baller} snøballer.`);
 
     // sveip: finn lua som ligger nærmest retningen
     let start = null;
@@ -3978,10 +4204,9 @@ SPILL.snoballkrig = {
     });
 
     async function kast(i) {
-      if (ferdig || kaster_ || !staar[i]) return;
+      if (ferdig || kaster_ || !staar[i] || baller <= 0) return;
       kaster_ = true;
-      staar[i] = false;
-      knapper[i].disabled = true;
+      baller -= 1;
       Lyd.start();
       Lyd.stoy(0.16, 0.06, 900);
       klar.style.opacity = '0';
@@ -3991,7 +4216,7 @@ SPILL.snoballkrig = {
       ball.setAttribute('stroke', FARGE.strek);
       ball.setAttribute('stroke-width', '2.6');
       flyvende.append(ball);
-      const mal = { x: XS[i], y: MUR - 28 };
+      const mal = { x: posX(i), y: MUR - 28 }; // sikter dit lua er nå
       const kontroll = { x: (FRA.x + mal.x) / 2, y: 40 };
       await animer(REDUSERT ? 10 : 430, (e) => {
         const u = 1 - e;
@@ -4002,19 +4227,37 @@ SPILL.snoballkrig = {
         ball.setAttribute('r', (10 - 3 * e).toFixed(1));
       });
       ball.remove();
-      sprut(mal.x, mal.y);
-      Lyd.pop();
-      vibrer(14);
-      velt(i);
-      veltet += 1;
-      ctx.tekst(veltet < XS.length ? `${veltet} av ${XS.length} luer er veltet.` : 'Alle luene er veltet!');
+      if (!ctx.aktiv()) return;
+      const her = posX(i);
+      const traff = Math.abs(her - mal.x) <= 15;
+      const ballTekst = baller === 1 ? '1 snøball igjen.' : `${baller} snøballer igjen.`;
+      if (traff) {
+        staar[i] = false;
+        knapper[i].disabled = true;
+        sprut(mal.x, mal.y);
+        Lyd.pop();
+        vibrer(14);
+        velt(i, her);
+        veltet += 1;
+        ctx.tekst(veltet < XS.length ? `${veltet} av ${XS.length} luer er veltet. ${ballTekst}` : 'Alle luene er veltet!');
+      } else {
+        sprut(mal.x, mal.y + 16);
+        Lyd.stoy(0.1, 0.05, 700);
+        ctx.tekst(`Bom! ${ballTekst}`);
+      }
       await vent(REDUSERT ? 20 : 180);
-      klar.style.opacity = '';
+      klar.style.opacity = baller > 0 ? '' : '0';
       kaster_ = false;
       if (veltet === XS.length) {
         ferdig = true;
+        ctx.forbered();
         Lyd.mynt();
-        setTimeout(() => { if (ctx.aktiv()) ctx.vunnet(); }, REDUSERT ? 300 : 1200);
+        setTimeout(() => ctx.vunnet(), REDUSERT ? 300 : 800);
+      } else if (baller <= 0) {
+        ferdig = true;
+        const igjen = XS.length - veltet;
+        ctx.tekst('Snøballene tok slutt.');
+        setTimeout(() => ctx.tapt(`Snøballene tok slutt med ${igjen} ${igjen === 1 ? 'lue' : 'luer'} igjen på muren.`), REDUSERT ? 300 : 900);
       }
     }
 
@@ -4033,11 +4276,12 @@ SPILL.snoballkrig = {
       }
     }
 
-    function velt(i) {
+    function velt(i, fraX = XS[i]) {
       const g = luer[i];
+      iLufta.add(i);
       const retning = i < 2 ? -1 : (i > 2 ? 1 : (Math.random() < 0.5 ? -1 : 1));
       animer(REDUSERT ? 10 : 650, (e) => {
-        const x = XS[i] + retning * 30 * e;
+        const x = fraX + retning * 30 * e;
         const y = MUR + 2 - 40 * Math.sin(Math.PI * Math.min(1, e * 1.3)) + 70 * e * e;
         g.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(retning * 200 * e).toFixed(1)})`);
         g.setAttribute('opacity', String(Math.max(0, 1 - e * e)));
@@ -4048,8 +4292,9 @@ SPILL.snoballkrig = {
   },
 };
 
-/* Gavetårn: en gave glir fram og tilbake under kranen. Trykk for å slippe den,
-   og stable fem gaver på sleden. Bommer du, kommer en ny gave, og spillet hjelper deg etter hvert. */
+/* Gavetårn: en gave glir fram og tilbake under kranen. Trykk for å slippe den, og stable fem gaver
+   på sleden før tre faller ned. Kranen går saktere og kortere for hvert nye forsøk, og fra femte
+   forsøk hjelper den deg å treffe. */
 const GAVEFARGER = [[FARGE.rod, FARGE.gull], [FARGE.gronn, FARGE.rod], ['#3f6fd0', FARGE.gull], [FARGE.gull, FARGE.rod], ['#8e44ad', FARGE.gull]];
 
 function gaveSvg(farge, baand, w, h) {
@@ -4106,7 +4351,8 @@ SPILL.gavetarn = {
     const gnist = scene.querySelector('.tarn__gnist');
 
     const staende = []; // { x }
-    let bom = 0;
+    let falt = 0;
+    const MAKS_FALL = 3;
     let neste = 0; // fargeindeks
     let x = W / 2;
     let klar = false;
@@ -4132,8 +4378,8 @@ SPILL.gavetarn = {
     function sving(n) {
       if (ferdig) return;
       const niva = staende.length;
-      const periode = Math.max(1250, 1900 - niva * 130);
-      const utslag = bom >= 3 ? 52 : 96;
+      const periode = Math.max(1250, 1900 - niva * 130) + 280 * Math.min(ctx.hjelp, 4);
+      const utslag = Math.max(44, 96 - 14 * ctx.hjelp) * (ctx.sikker ? 0.5 : 1);
       x = W / 2 + utslag * Math.sin(((n - t0) / periode) * Math.PI * 2);
       vogn.setAttribute('transform', `translate(${x.toFixed(1)} 0)`);
       raf = requestAnimationFrame(sving);
@@ -4150,7 +4396,7 @@ SPILL.gavetarn = {
       const n = staende.length;
       const under = n === 0 ? { x: W / 2, halv: 70 } : { x: staende[n - 1].x, halv: GW * 0.6 };
       let gx = x;
-      if (bom >= 5) gx = under.x + (gx - under.x) * 0.2; // hjelp etter mange bom
+      if (ctx.sikker) gx = under.x + (gx - under.x) * 0.2; // fra femte forsøk hjelper kranen til
       const bunnFra = KROK + GH;
       const bunnTil = SLEDE - n * GH;
       const gave = g(gaveSvg(farge, baand, GW, GH) + (n === MAAL - 1 ? sloyfeSvg(baand, -GH) : ''), `translate(${gx} ${bunnFra})`);
@@ -4165,7 +4411,6 @@ SPILL.gavetarn = {
         // landet
         stabel.append(gave);
         staende.push({ x: gx });
-        bom = Math.max(0, bom - 1);
         Lyd.klonk();
         vibrer(12);
         await animer(REDUSERT ? 10 : 180, (e) => {
@@ -4177,21 +4422,29 @@ SPILL.gavetarn = {
         ctx.tekst(`${staende.length} av ${MAAL} gaver i tårnet.`);
       } else {
         // faller ned ved siden av
-        bom += 1;
+        falt += 1;
         Lyd.tone(240, 0.2, 'triangle', 0.08, 0, -120);
-        ctx.tekst(bom >= 3 ? 'Oi! Den falt ned. Kranen går saktere nå.' : 'Oi! Den falt ned. Prøv igjen.');
+        ctx.tekst(`Oi! Den falt ned (${falt} av ${MAKS_FALL}).`);
         const retning = Math.sign(avvik) || 1;
         await animer(REDUSERT ? 10 : 600, (e) => {
           gave.setAttribute('transform', `translate(${(gx + retning * 60 * e).toFixed(1)} ${(bunnTil + 120 * e * e).toFixed(1)}) rotate(${(retning * 120 * e).toFixed(1)})`);
           gave.setAttribute('opacity', (1 - e).toFixed(2));
         });
         gave.remove();
+        if (falt >= MAKS_FALL && !ctx.sikker && !ferdig) {
+          ferdig = true;
+          cancelAnimationFrame(raf);
+          ctx.tekst('Tre gaver falt ned.');
+          setTimeout(() => ctx.tapt(`Tre gaver falt ned. Du fikk ${staende.length} av ${MAAL} i tårnet.`), REDUSERT ? 300 : 800);
+          return;
+        }
       }
       if (!ferdig) nyGave();
     }
 
     async function vunnet(gave, baand, gx, bunn) {
       ferdig = true;
+      ctx.forbered();
       cancelAnimationFrame(raf);
       knapp.remove();
       ctx.tekst('Gavetårnet står!');
@@ -4217,7 +4470,7 @@ SPILL.gavetarn = {
       }
       Lyd.mynt();
       vibrer([20, 30, 20]);
-      setTimeout(() => { if (ctx.aktiv()) ctx.vunnet(); }, REDUSERT ? 300 : 1300);
+      setTimeout(() => ctx.vunnet(), REDUSERT ? 300 : 900);
     }
 
     const knapp = ctx.knapp('Slipp gaven', slipp);
@@ -4228,8 +4481,8 @@ SPILL.gavetarn = {
   },
 };
 
-/* Isfiske: slipp ned snøret, vent til duppen rykker, og dra opp fisken.
-   Er du for sein, slipper fisken, men det kommer alltid et nytt napp. */
+/* Isfiske: slipp ned snøret, vent til duppen rykker, og dra opp fisken. Er du for sein, slipper fisken
+   og du må prøve igjen. Nappet varer lenger for hvert nye forsøk, og fra femte forsøk slipper den ikke. */
 function fiskSvg(farge, mork) {
   // fisk med munnen i (0,0), svømmer mot venstre
   return `<path d="M0 0 C10 -14 34 -16 48 -6 L62 -16 L60 0 L62 16 L48 6 C34 16 10 14 0 0 Z" fill="${farge}" ${STREK}/>
@@ -4363,7 +4616,7 @@ SPILL.isfiske = {
       vibrer([30, 40, 30]);
       Lyd.tone(900, 0.08, 'square', 0.04);
       dupp.classList.add('rykker');
-      tidSlipp = setTimeout(slapp, 2300);
+      tidSlipp = setTimeout(slapp, ctx.sikker ? 600000 : 700 + 260 * ctx.hjelp);
     }
 
     function slapp() {
@@ -4372,12 +4625,13 @@ SPILL.isfiske = {
       knappOpp.disabled = true;
       knappOpp.classList.remove('puls');
       dupp.classList.remove('rykker');
-      ctx.tekst('Den slapp! Vent på neste napp.');
+      ctx.tekst('Den slapp!');
       const f = biter;
       biter = null;
       f.fart = (Math.random() < 0.5 ? -1 : 1) * (0.9 + Math.random() * 0.4);
       setTimeout(() => { f.fart = Math.sign(f.fart) * 0.5; }, 900);
-      planleggNapp(tilfeldig(1200, 2000));
+      ferdig = true;
+      setTimeout(() => ctx.tapt('Fisken slapp før du fikk dratt opp.'), REDUSERT ? 300 : 900);
     }
 
     async function draOpp() {
@@ -4385,6 +4639,7 @@ SPILL.isfiske = {
       tilstand = 'fanger';
       ferdig = true;
       clearTimeout(tidSlipp);
+      ctx.forbered();
       knappOpp.disabled = true;
       knappOpp.classList.remove('puls');
       dupp.classList.remove('rykker');
@@ -4411,15 +4666,16 @@ SPILL.isfiske = {
         if (n - t0 < 1300 && ctx.aktiv()) requestAnimationFrame(spreller);
       };
       requestAnimationFrame(spreller);
-      setTimeout(() => { if (ctx.aktiv()) ctx.vunnet(); }, REDUSERT ? 300 : 1400);
+      setTimeout(() => ctx.vunnet(), REDUSERT ? 300 : 900);
     }
 
     return { stopp() { ferdig = true; cancelAnimationFrame(raf); clearTimeout(tidNapp); clearTimeout(tidSlipp); } };
   },
 };
 
-/* Hvor er nøtta? Nøtta gjemmes under én av tre nisseluer, og luene stokkes.
-   Uansett hvilken lue du velger, ligger nøtta der – et nikk til «Tre nøtter til Askepott». */
+/* Hvor er nøtta? Nøtta gjemmes under den midterste av tre nisseluer, og luene stokkes – et nikk til
+   «Tre nøtter til Askepott». Velger du feil lue, prøver du igjen: stokkingen går saktere og kortere for hvert
+   forsøk, og fra femte forsøk ligger nøtta under lua du velger. */
 function nisseluKopp() {
   return `<svg viewBox="0 0 120 150" aria-hidden="true" overflow="visible">
     <path d="M60 10 C48 42 30 90 18 118 L102 118 C90 90 72 42 60 10 Z" fill="${FARGE.rod}" ${STREK_TYKK}/>
@@ -4483,7 +4739,8 @@ SPILL.notta = {
       nott.classList.add('skjult');
       ctx.tekst('Følg med på lua …');
       steg = bord.offsetWidth / 3;
-      const antall = REDUSERT ? 3 : 9;
+      const antall = REDUSERT ? 3 : Math.max(3, 9 - 2 * ctx.hjelp);
+      const ekstraTid = 90 * Math.min(ctx.hjelp, 3);
       for (let n = 0; n < antall; n++) {
         if (ferdig) return;
         const a = Math.floor(Math.random() * 3);
@@ -4492,7 +4749,7 @@ SPILL.notta = {
         const fraA = plass[a];
         const fraB = plass[b];
         Lyd.tone(330 + n * 25, 0.05, 'triangle', 0.05);
-        await animer(REDUSERT ? 10 : Math.max(170, 340 - n * 20), (e) => {
+        await animer(REDUSERT ? 10 : Math.max(170, 340 - n * 20) + ekstraTid, (e) => {
           plass[a] = fraA + (fraB - fraA) * e;
           plass[b] = fraB + (fraA - fraB) * e;
           const hopp = [];
@@ -4507,7 +4764,12 @@ SPILL.notta = {
       boble.textContent = 'Hvor er nøtta?';
       ctx.tekst('Hvilken lue har nøtta? Trykk på den.');
       knapp.remove();
-      luer.forEach((l, i) => { l.disabled = false; l.addEventListener('click', () => velgLue(i), { once: true }); });
+      const steder = ['Lua til venstre', 'Lua i midten', 'Lua til høyre'];
+      luer.forEach((l, i) => {
+        l.setAttribute('aria-label', steder[Math.round(plass[i])]);
+        l.disabled = false;
+        l.addEventListener('click', () => velgLue(i), { once: true });
+      });
       luer[plass.indexOf(1)].focus({ preventScroll: true });
     }
 
@@ -4515,7 +4777,23 @@ SPILL.notta = {
       if (ferdig) return;
       ferdig = true;
       luer.forEach((l) => { l.disabled = true; });
-      plasserNott(plass[i]); // nøtta ligger alltid under lua du velger
+      const riktig = i === 1 || ctx.sikker; // nøtta lå under den midterste lua
+      if (!riktig) {
+        Lyd.pop();
+        await animer(REDUSERT ? 10 : 420, (e) => { loftet[i] = 58 * e; tegn(); }, ease.utTilbake);
+        boble.textContent = 'Tom!';
+        await vent(REDUSERT ? 50 : 450);
+        if (!ctx.aktiv()) return;
+        plasserNott(plass[1]);
+        nott.classList.remove('skjult');
+        await animer(REDUSERT ? 10 : 420, (e) => { loftet[1] = 58 * e; tegn(); }, ease.utTilbake);
+        boble.textContent = 'Her var den!';
+        ctx.tekst('Nøtta lå under en annen lue.');
+        setTimeout(() => ctx.tapt('Nøtta lå under en annen lue.'), REDUSERT ? 300 : 900);
+        return;
+      }
+      ctx.forbered();
+      plasserNott(plass[i]);
       nott.classList.remove('skjult');
       Lyd.pop();
       await animer(REDUSERT ? 10 : 520, (e) => { loftet[i] = 58 * e; tegn(); }, ease.utTilbake);
@@ -4524,7 +4802,7 @@ SPILL.notta = {
       vibrer([15, 25, 15]);
       boble.textContent = 'Der var den!';
       ctx.tekst('Du fant nøtta!');
-      setTimeout(() => { if (ctx.aktiv()) ctx.vunnet(); }, REDUSERT ? 300 : 1500);
+      setTimeout(() => ctx.vunnet(), REDUSERT ? 300 : 900);
     }
 
     const vedEndring = () => { steg = bord.offsetWidth / 3; tegn(); };
@@ -4617,6 +4895,7 @@ SPILL.pynttreet = {
       vibrer(10);
       hengt += 1;
       ctx.tekst(hengt < PYNT.length ? `${hengt} av ${PYNT.length} henger på treet.` : 'Treet er pyntet!');
+      ctx.forbered(); // pynt treet gir alltid gevinst
       if (hengt === PYNT.length) tennStjerna();
     }
 
@@ -4627,7 +4906,7 @@ SPILL.pynttreet = {
       Lyd.mynt();
       Lyd.mynt(0.12);
       vibrer([20, 30, 20]);
-      setTimeout(() => { if (ctx.aktiv()) ctx.vunnet(); }, REDUSERT ? 300 : 1500);
+      setTimeout(() => ctx.vunnet(), REDUSERT ? 300 : 1000);
     }
 
     const nesteLedige = () => ledig.findIndex((x) => x);
@@ -4694,10 +4973,11 @@ SPILL.pynttreet = {
 };
 
 /* Familiequiz: dagens spørsmål fra fanen Quiz i regnearket (ellers et innebygd julespørsmål).
-   Både riktig og feil svar gir beløpet. Billetten viser fasiten og hvem som har svart riktig i dag. */
+   Svaret sjekkes på serveren. Feil svar strykes uten at fasiten avsløres, og man prøver et annet.
+   Riktig svar åpner luken, og billetten viser hvem som klarte det på første forsøk i dag. */
 SPILL.quiz = {
   tittel: 'Familiequiz',
-  tekst: 'Svar på dagens spørsmål. Du vinner uansett, men hvem vet mest?',
+  tekst: 'Svar riktig på dagens spørsmål for å åpne luken.',
   start(ctx) {
     const dag = ctx.dag;
     const hvem = dag % 2 ? 'han' : 'hun';
@@ -4734,24 +5014,224 @@ SPILL.quiz = {
       ctx.tekst('Velg ett svar.');
     }
 
-    function velg(key, knapper) {
-      if (ferdig) return;
-      ferdig = true;
-      knapper.forEach((k) => {
-        k.disabled = true;
-        if (k.dataset.svar === key) k.classList.add('valgt');
-      });
+    let sjekker = false;
+    async function velg(key, knapper) {
+      if (ferdig || sjekker) return;
+      const knapp = knapper.find((k) => k.dataset.svar === key);
+      if (!knapp || knapp.classList.contains('feil')) return;
+      sjekker = true;
+      knapper.forEach((k) => { k.disabled = true; });
+      knapp.classList.add('sjekker');
       Lyd.start();
       Lyd.tone(660, 0.12, 'triangle', 0.08);
       vibrer(15);
-      ctx.tekst('Svaret er låst. Var det riktig?');
-      setTimeout(() => { if (ctx.aktiv()) ctx.vunnet({ svar: key }); }, REDUSERT ? 200 : 800);
+      ctx.tekst('Sjekker svaret …');
+      let riktig;
+      try {
+        riktig = await ctx.sjekkSvar(key);
+      } catch (e) {
+        if (!ctx.aktiv()) return;
+        sjekker = false;
+        knapp.classList.remove('sjekker');
+        knapper.forEach((k) => { if (!k.classList.contains('feil')) k.disabled = false; });
+        ctx.tekst(e.message || 'Fikk ikke sjekket svaret. Prøv igjen.');
+        return;
+      }
+      if (!ctx.aktiv()) return;
+      knapp.classList.remove('sjekker');
+      sjekker = false;
+      if (!riktig) {
+        knapp.classList.add('feil');
+        knapp.setAttribute('aria-label', `${knapp.getAttribute('aria-label')}, feil`);
+        knapper.forEach((k) => { if (!k.classList.contains('feil')) k.disabled = false; });
+        Lyd.tap();
+        vibrer(40);
+        ctx.tekst('Det var ikke riktig. Prøv et annet svar!');
+        return;
+      }
+      ferdig = true;
+      knapp.classList.add('riktig');
+      Lyd.pop();
+      ctx.tekst('Riktig!');
+      setTimeout(() => ctx.vunnet({ svar: key }), REDUSERT ? 200 : 650);
     }
 
     hent();
     return { stopp() { ferdig = true; } };
   },
 };
+
+/* ==========================================================================
+   Fellesbrukeren: en lenke som kan deles med hvem som helst. Ingen penger:
+   hver luke man klarer, gir pynt til et juletre. Pynten huskes bare på mobilen,
+   og alt ser greit ut også når den er glemt (da er treet bare mindre pyntet).
+   ========================================================================== */
+
+function pyntStjerne(farge, mork) {
+  return `<svg viewBox="0 0 40 48" aria-hidden="true"><path d="M20 2 L20 11" stroke="${FARGE.gullMork}" stroke-width="2"/>
+    <path d="${stjernePath(20, 29, 18, 8)}" fill="${farge}" ${STREK}/>
+    <path d="${stjernePath(20, 29, 9, 4)}" fill="${mork}" opacity=".35"/>
+    <path d="M14 22 L17 25" stroke="rgba(255,255,255,.7)" stroke-width="2.6" stroke-linecap="round"/></svg>`;
+}
+
+function pyntHjerte(farge, mork) {
+  return `<svg viewBox="0 0 40 48" aria-hidden="true"><path d="M20 2 L20 12" stroke="${FARGE.gullMork}" stroke-width="2"/>
+    <path d="M20 45 C7 35 3 27 3 20 C3 13 8 10 13 10 C16 10 19 12 20 15 C21 12 24 10 27 10 C32 10 37 13 37 20 C37 27 33 35 20 45 Z" fill="${farge}" ${STREK}/>
+    <path d="M20 40 C12 33 9 28 9 22" fill="none" stroke="${mork}" stroke-width="2.4" stroke-linecap="round" opacity=".6"/>
+    <path d="M9 19 C9 16 11 14 14 14" fill="none" stroke="rgba(255,255,255,.65)" stroke-width="3" stroke-linecap="round"/></svg>`;
+}
+
+function pyntBjelle(farge, mork) {
+  return `<svg viewBox="0 0 40 48" aria-hidden="true"><path d="M20 7 C10 7 9 17 8 27 C7 35 4 37 4 39 L36 39 C36 37 33 35 32 27 C31 17 30 7 20 7 Z" fill="${farge}" ${STREK}/>
+    <circle cx="20" cy="42" r="5" fill="${mork}" ${STREK}/><circle cx="20" cy="5" r="3.5" fill="${farge}" ${STREK}/>
+    <path d="M13 15 C12 21 12 25 11 29" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="3" stroke-linecap="round"/></svg>`;
+}
+
+function pyntKongle() {
+  const skjell = [[20, 16], [14, 22], [26, 22], [20, 27], [12, 30], [28, 30], [20, 34], [15, 38], [25, 38]]
+    .map(([x, y]) => `<path d="M${x - 5} ${y} Q${x} ${y + 6} ${x + 5} ${y}" fill="none" stroke="${FARGE.brunMork}" stroke-width="2.2" stroke-linecap="round"/>`).join('');
+  return `<svg viewBox="0 0 40 48" aria-hidden="true"><path d="M20 2 L20 9" stroke="${FARGE.gullMork}" stroke-width="2"/>
+    <path d="M20 9 C30 12 34 24 31 34 C28 42 24 46 20 46 C16 46 12 42 9 34 C6 24 10 12 20 9 Z" fill="${FARGE.brun}" ${STREK}/>${skjell}
+    <path d="M13 9 C16 5 24 5 27 9" fill="none" stroke="${FARGE.gronn}" stroke-width="3.2" stroke-linecap="round"/></svg>`;
+}
+
+function pyntPepperkakemann() {
+  return `<svg viewBox="0 0 40 48" aria-hidden="true">
+    <path d="M14 20 L5 24 C2 26 4 31 8 30 L14 28 L12 40 C11 45 16 46 17 43 L20 36 L23 43 C24 46 29 45 28 40 L26 28 L32 30 C36 31 38 26 35 24 L26 20 Z" fill="${FARGE.pepper}" ${STREK}/>
+    <circle cx="20" cy="13" r="8.5" fill="${FARGE.pepper}" ${STREK}/>
+    <circle cx="17" cy="12" r="1.4" fill="${FARGE.strek}"/><circle cx="23" cy="12" r="1.4" fill="${FARGE.strek}"/>
+    <path d="M16.5 16 Q20 18.5 23.5 16" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M7 26 L9 27 M33 26 L31 27 M14 41 L16 41 M24 41 L26 41" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="20" cy="25" r="1.8" fill="${FARGE.rod}"/><circle cx="20" cy="31" r="1.8" fill="${FARGE.gronnLys}"/></svg>`;
+}
+
+function pyntSnokrystall() {
+  const deler = [];
+  for (let i = 0; i < 6; i++) {
+    const v = (i * Math.PI) / 3 - Math.PI / 2;
+    const p = (r, dv = 0) => `${(20 + r * Math.cos(v + dv)).toFixed(1)} ${(27 + r * Math.sin(v + dv)).toFixed(1)}`;
+    deler.push(`M20 27 L${p(16)}`, `M${p(9)} L${p(13, 0.45)}`, `M${p(9)} L${p(13, -0.45)}`);
+  }
+  return `<svg viewBox="0 0 40 48" aria-hidden="true"><path d="M20 2 L20 11" stroke="${FARGE.gullMork}" stroke-width="2"/>${dobbelStrek(deler.join(' '), '#ffffff', 3)}
+    <circle cx="20" cy="27" r="3.5" fill="#cfe3ff" ${STREK}/></svg>`;
+}
+
+function pyntSloyfe(farge, mork) {
+  return `<svg viewBox="0 0 40 48" aria-hidden="true">
+    <path d="M18 27 L11 44 L15 42 L18 46 L21 29 Z" fill="${mork}" ${STREK}/>
+    <path d="M22 27 L29 44 L25 42 L22 46 L19 29 Z" fill="${mork}" ${STREK}/>
+    <path d="M20 25 C13 14 3 14 4 23 C5 32 14 31 20 25 Z" fill="${farge}" ${STREK}/>
+    <path d="M20 25 C27 14 37 14 36 23 C35 32 26 31 20 25 Z" fill="${farge}" ${STREK}/>
+    <circle cx="20" cy="25" r="4.5" fill="${farge}" ${STREK}/>
+    <path d="M9 20 C10 18 12 17 14 18" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="2.4" stroke-linecap="round"/></svg>`;
+}
+
+function pyntLys() {
+  return `<svg viewBox="0 0 40 48" aria-hidden="true">
+    <rect x="15" y="19" width="10" height="21" rx="2" fill="${FARGE.hvit}" ${STREK}/>
+    <path d="M17 22 L17 36" stroke="${FARGE.hvitSkygge}" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M20 4 C25 10 25 14 20 17 C15 14 15 10 20 4 Z" fill="${FARGE.gull}" ${STREK}/>
+    <path d="M20 9 C21.6 11.5 21.6 13.5 20 15 C18.4 13.5 18.4 11.5 20 9 Z" fill="#fff6c9"/>
+    <path d="M9 39 L31 39 L28 45 L12 45 Z" fill="${FARGE.rod}" ${STREK}/></svg>`;
+}
+
+function pyntJulekurv() {
+  const ruter = [[13, 21], [27, 21], [20, 28], [13, 35], [27, 35], [20, 42]]
+    .map(([x, y]) => `<path d="M${x} ${y - 3.6} L${x + 3.6} ${y} L${x} ${y + 3.6} L${x - 3.6} ${y} Z" fill="#ffffff"/>`).join('');
+  return `<svg viewBox="0 0 40 48" aria-hidden="true"><path d="M14 15 C13 4 27 4 26 15" fill="none" stroke="${FARGE.strek}" stroke-width="5" stroke-linecap="round"/>
+    <path d="M14 15 C13 4 27 4 26 15" fill="none" stroke="${FARGE.rod}" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M20 46 L6 30 C2 24 5 15 12 15 C16 15 19 18 20 21 C21 18 24 15 28 15 C35 15 38 24 34 30 Z" fill="${FARGE.rod}" ${STREK}/>${ruter}
+    <path d="M20 46 L6 30 C2 24 5 15 12 15 C16 15 19 18 20 21 C21 18 24 15 28 15 C35 15 38 24 34 30 Z" fill="none" ${STREK}/></svg>`;
+}
+
+function pyntToppstjerne() {
+  return `<svg viewBox="0 0 40 48" aria-hidden="true"><path d="${stjernePath(20, 25, 19, 8.5)}" fill="${FARGE.gull}" ${STREK_TYKK}/>
+    <path d="${stjernePath(20, 25, 9, 4)}" fill="#fff3b0"/></svg>`;
+}
+
+const pyntFraTreet = (navn) => () => PYNT.find((p) => p.navn === navn).svg();
+
+/** Pynten for hver luke. Luke 24 er stjerna på toppen av treet. */
+const PYNT_FELLES = [
+  { navn: 'rød julekule', svg: () => kuleSvg(FARGE.rod, FARGE.rodMork) },
+  { navn: 'gullstjerne', svg: () => pyntStjerne(FARGE.gull, FARGE.gullMork) },
+  { navn: 'grønn julekule', svg: () => kuleSvg('#2e9a5c', '#1b6b3e') },
+  { navn: 'sølvbjelle', svg: () => pyntBjelle('#e3e7ef', '#9aa3b5') },
+  { navn: 'rødt hjerte', svg: () => pyntHjerte(FARGE.rod, FARGE.rodMork) },
+  { navn: 'kongle', svg: () => pyntKongle() },
+  { navn: 'blå julekule', svg: () => kuleSvg('#3f6fd0', '#24448c') },
+  { navn: 'sukkerstang', svg: pyntFraTreet('sukkerstang') },
+  { navn: 'pepperkakemann', svg: () => pyntPepperkakemann() },
+  { navn: 'snøkrystall', svg: () => pyntSnokrystall() },
+  { navn: 'lilla julekule', svg: () => kuleSvg('#8e4fc4', '#5f2f8a') },
+  { navn: 'gullbjelle', svg: () => pyntBjelle(FARGE.gull, FARGE.gullMork) },
+  { navn: 'rød sløyfe', svg: () => pyntSloyfe(FARGE.rod, FARGE.rodMork) },
+  { navn: 'sølvstjerne', svg: () => pyntStjerne('#e6eaf2', '#9aa3b5') },
+  { navn: 'gullkule', svg: () => kuleSvg(FARGE.gull, FARGE.gullMork) },
+  { navn: 'pepperkakehjerte', svg: pyntFraTreet('pepperkakehjerte') },
+  { navn: 'rosa julekule', svg: () => kuleSvg('#e86a9e', '#b23d6f') },
+  { navn: 'juletrelys', svg: () => pyntLys() },
+  { navn: 'grønn bjelle', svg: () => pyntBjelle('#3a9a68', '#1e6b45') },
+  { navn: 'sølvkule', svg: () => kuleSvg('#e3e7ef', '#9aa3b5') },
+  { navn: 'rød stjerne', svg: () => pyntStjerne(FARGE.rod, FARGE.rodMork) },
+  { navn: 'julekurv', svg: () => pyntJulekurv() },
+  { navn: 'turkis julekule', svg: () => kuleSvg('#27a7a8', '#16706f') },
+  { navn: 'stjerna på toppen', svg: () => pyntToppstjerne() },
+];
+
+// Plassene på treet (treets koordinater, viewBox 0 0 240 300), og hvilken plass hver luke får,
+// spredt utover så treet ser jevnt pyntet ut uansett hvilke luker som er klart
+const FELLES_PLASS = [
+  [104, 74], [136, 76], [90, 100], [120, 104], [150, 100],
+  [84, 140], [110, 136], [136, 140], [160, 136],
+  [64, 168], [92, 164], [120, 170], [148, 164], [176, 168],
+  [70, 206], [100, 200], [140, 200], [170, 206],
+  [44, 238], [78, 232], [112, 238], [146, 232], [184, 238],
+];
+const PLASS_FOR_DAG = [11, 3, 17, 7, 20, 1, 14, 9, 22, 5, 12, 18, 2, 15, 8, 21, 0, 10, 16, 6, 19, 4, 13];
+
+function pyntPaTreet(svg, x, y, b) {
+  return svg.replace('<svg viewBox="0 0 40 48"', `<svg x="${x}" y="${y}" width="${b}" height="${(b * 1.2).toFixed(1)}" viewBox="0 0 40 48"`);
+}
+
+/** Juletreet med pynten fra lukene som er klart. ny = luken som nettopp ble klart (spretter inn). */
+function fellesTre(apnet, ny) {
+  const har = new Set(apnet);
+  const pynt = [];
+  for (let dag = 1; dag < ANTALL; dag++) {
+    if (!har.has(dag)) continue;
+    const [x, y] = FELLES_PLASS[PLASS_FOR_DAG[dag - 1]];
+    pynt.push(`<g class="tre__pynt${dag === ny ? ' tre__pynt--ny' : ''}" style="transform-origin:${x}px ${y}px">${pyntPaTreet(PYNT_FELLES[dag - 1].svg(), x - 12, y - 9, 24)}</g>`);
+  }
+  const topp = har.has(ANTALL)
+    ? `<g class="tre__topp${ny === ANTALL ? ' tre__pynt--ny' : ''}" style="transform-origin:120px 26px">${pyntPaTreet(pyntToppstjerne(), 96, -4, 48)}</g>`
+    : `<path d="${stjernePath(120, 25, 19, 8.5)}" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="2.4" stroke-dasharray="4 4"/>`;
+  return `<svg class="tre" viewBox="0 0 240 300" aria-hidden="true">
+    <rect x="104" y="252" width="32" height="36" rx="4" fill="${FARGE.brun}" ${STREK_TYKK}/>
+    <path d="M120 120 L224 252 C190 262 50 262 16 252 Z" fill="${FARGE.gronn}" ${STREK_TYKK}/>
+    <path d="M120 68 L196 182 C166 192 74 192 44 182 Z" fill="${FARGE.gronn}" ${STREK_TYKK}/>
+    <path d="M120 28 L168 110 C150 118 90 118 72 110 Z" fill="${FARGE.gronn}" ${STREK_TYKK}/>
+    <path d="M120 40 L104 92 M120 82 L88 160 M120 134 L70 226" fill="none" stroke="${FARGE.gronnLys}" stroke-width="6" stroke-linecap="round" opacity=".55"/>
+    <path d="M40 182 C90 196 150 196 200 182 M22 252 C80 266 160 266 218 252" fill="none" stroke="${FARGE.gronnMork}" stroke-width="5" stroke-linecap="round" opacity=".5"/>
+    ${pynt.join('')}${topp}
+  </svg>`;
+}
+
+/** Hvilke luker denne mobilen har klart. Glemmes de, blir treet bare mindre pyntet. */
+const FellesMinne = {
+  nokkel(aar) { return `julekalender.felles.${aar || 2026}`; },
+  hent(aar) {
+    const v = Minne.hent(this.nokkel(aar), []);
+    return Array.isArray(v) ? v.filter((d) => Number.isInteger(d) && d >= 1 && d <= ANTALL) : [];
+  },
+  legg(aar, dag) {
+    const v = this.hent(aar);
+    if (!v.includes(dag)) { v.push(dag); Minne.sett(this.nokkel(aar), v); }
+  },
+};
+
+/** Stor forbokstav: «rød julekule» → «Rød julekule». */
+function stor(t) { return t ? t.charAt(0).toUpperCase() + t.slice(1) : t; }
 
 /* ==========================================================================
    Appen: kalender, spillskjerm, gevinstbillett og beskjeder.
@@ -4782,6 +5262,9 @@ const App = {
   avslorer: false,
   harHistorikk: false,
   beskjedTimer: null,
+  apning: null, // registrering som er startet før gevinsten vises: { n, p }
+  spillNr: 0,
+  nyPynt: null, // fellesbrukeren: luken som nettopp ga pynt (spretter inn på treet)
 
   async start() {
     this.rot = document.getElementById('app');
@@ -4797,7 +5280,7 @@ const App = {
     }
     this.visLaster();
     try {
-      this.status = await Api.status(this.nokkel);
+      this.status = this.flett(await Api.status(this.nokkel));
     } catch (e) {
       this.visFeil(e);
       return;
@@ -4805,6 +5288,95 @@ const App = {
     this.visKalender(true);
     const apne = parseInt(new URLSearchParams(location.search).get('apne'), 10);
     if (apne >= 1 && apne <= ANTALL && (DEMO || this.status.isTest)) this.trykkLuke(apne);
+  },
+
+  /** Fellesbrukeren: lukene denne mobilen har klart, legges inn som åpnet. Serveren husker ingenting. */
+  flett(status) {
+    if (status && status.isShared) {
+      const klart = new Set(FellesMinne.hent(status.year));
+      status.days.forEach((d) => { d.opened = !!d.type && klart.has(d.day); });
+    }
+    return status;
+  },
+
+  /* ---------- Forsøk («Prøv igjen») --------------------------------------
+     Taper man, kan man prøve igjen så mange ganger man vil. Flaksspillene trekker på forhånd hvilket
+     forsøk som vinner (senest forsøk nr. «flaks»), og ferdighetsspillene blir lettere for hvert forsøk.
+     Tellingen huskes på mobilen for hver luke. Ingenting registreres før man vinner. */
+  forsokNokkel(n) { return `julekalender.forsok.${this.nokkel}.${n}`; },
+  hentForsok(n) {
+    const f = Minne.hent(this.forsokNokkel(n), null);
+    return f && Number.isInteger(f.tap) && f.tap >= 0 ? f : { tap: 0, vinner: null };
+  },
+  lagreForsok(n, f) { Minne.sett(this.forsokNokkel(n), f); },
+  glemForsok(n) { Minne.sett(this.forsokNokkel(n), null); },
+
+  /** Starter registreringen mens spillet avslutter, så gevinsten er klar når billetten kommer. */
+  forbered(n, ekstra) {
+    if (this.apning && this.apning.n === n) return;
+    const p = Api.aapne(this.nokkel, n, Object.assign({ forsok: this.hentForsok(n).tap + 1 }, ekstra || {}));
+    p.catch(() => { /* avsløringen prøver på nytt */ });
+    this.apning = { n, p };
+  },
+
+  /** Quiz: sender svaret. Feil svar avslører ikke fasiten; riktig svar åpner luken. */
+  async sjekkSvar(n, svar) {
+    const res = await Api.aapne(this.nokkel, n, { svar, forsok: this.hentForsok(n).tap + 1 });
+    if (res.wrong) {
+      const f = this.hentForsok(n);
+      f.tap += 1;
+      this.lagreForsok(n, f);
+      return false;
+    }
+    this.apning = { n, p: Promise.resolve(res) };
+    return true;
+  },
+
+  /** «Nesten!»: kortet med hva som skjedde, og knappene «Prøv igjen» og «Til kalenderen». */
+  visTap(n, tekst, spill) {
+    if (this.avslorer || document.querySelector('.avsloring')) return;
+    const f = this.hentForsok(n);
+    f.tap += 1;
+    this.lagreForsok(n, f);
+    Lyd.tap();
+    vibrer(40);
+    const hint = spill.flaks ? 'Prøv igjen. Kanskje har du flaks nå!' : 'Prøv igjen. Det blir litt lettere for hvert forsøk.';
+    const kort = el('div', { class: 'billett billett--tap' },
+      el('p', { class: 'billett__luke', text: `Luke ${n}` }),
+      el('p', { class: 'billett__tittel', text: 'Nesten!' }),
+      el('p', { class: 'billett__taptekst', text: tekst }),
+      el('p', { class: 'billett__info', text: hint }));
+    const handling = el('div', { class: 'handling' });
+    const automat = el('div', { class: 'automat' }, el('div', { class: 'automat__spalte' }), el('div', { class: 'automat__vindu' }, kort));
+    const overlay = el('div', { class: 'avsloring avsloring--tap', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Nesten' },
+      el('div', { class: 'med-cameo' }, automat, handling));
+    document.body.append(overlay);
+    // perforeringen under teksten om hva som skjedde
+    const tapTekst = kort.querySelector('.billett__taptekst');
+    kort.classList.add('billett--perf');
+    kort.style.setProperty('--perf', `${tapTekst.offsetTop + tapTekst.offsetHeight + 12}px`);
+    animer(REDUSERT ? 10 : 380, (e) => { kort.style.transform = `translateY(${-100 + 100 * e}%)`; }, ease.utKubisk);
+    const { figur, replikk } = tapFigur(f.tap);
+    figur.classList.add('cameo');
+    automat.append(el('div', { class: 'cameo-ramme' }, figur), snakkeboble(replikk, 'cameo-boble'));
+    const igjen = el('button', { class: 'knapp', text: 'Prøv igjen', onclick: () => { overlay.remove(); this.startSpill(n); } });
+    const ut = el('button', { class: 'knapp knapp--sekundar', text: 'Til kalenderen', onclick: () => { overlay.remove(); this.tilbakeFraSpill(); } });
+    handling.append(ut, igjen);
+    igjen.focus();
+  },
+
+  /** Fellesbrukerens juletre i stort format. */
+  visTre() {
+    const s = this.status;
+    const klart = s.days.filter((d) => d.opened).length;
+    const lukk = () => overlay.remove();
+    const overlay = el('div', { class: 'avsloring', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Juletreet ditt', onclick: (e) => { if (e.target === overlay) lukk(); } },
+      el('div', { class: 'storttre' },
+        el('div', { class: 'storttre__tre', html: fellesTre(s.days.filter((d) => d.opened).map((d) => d.day)) }),
+        el('p', { class: 'storttre__tekst', text: klart ? 'Hver luke du klarer, henger noe nytt på treet.' : 'Treet venter på pynt. Klarer du en luke, henger du opp den første.' }),
+        el('div', { class: 'handling' }, el('button', { class: 'knapp', text: 'Lukk', onclick: lukk }))));
+    document.body.append(overlay);
+    overlay.querySelector('.knapp').focus();
   },
 
   /** Hvilken dag figurenes kostymer skal hentes fra. */
@@ -4844,6 +5416,7 @@ const App = {
       return 'Første luke åpner 1. desember.';
     }
     if (s.isTest) return s.demo ? 'Alle lukene er åpne i demoen.' : 'Alle lukene er åpne for testing.';
+    if (s.isShared) return 'Klarer du en luke, får du pynt til juletreet ditt.';
     const tilGode = s.days.filter((d) => d.day < s.openDay && !d.opened).length;
     const idag = s.days[s.openDay - 1];
     if (idag && !idag.opened) {
@@ -4867,7 +5440,12 @@ const App = {
         el('span', { text: 'Demo: alle lukene er åpne, og trekningene lagres bare på denne enheten.' }),
         el('span', { class: 'banner__knapper' },
           el('button', { class: 'knapp knapp--liten', text: 'Se som deltaker', onclick: () => bytt('dag-9') }),
+          el('button', { class: 'knapp knapp--liten', text: 'Se som fellesbruker', onclick: () => bytt('felles-9') }),
           el('button', { class: 'knapp knapp--liten', text: 'Nullstill alle', onclick: () => this.nullstill() }))));
+    } else if (s.demo && s.isShared) {
+      side.append(el('div', { class: 'banner' },
+        el('span', { text: `Demo: slik ser fellesbrukeren det ${s.openDay}. desember.` }),
+        el('button', { class: 'knapp knapp--liten', text: 'Tilbake', onclick: () => bytt('') })));
     } else if (s.demo) {
       side.append(el('div', { class: 'banner' },
         el('span', { text: `Demo: slik ser det ut for en deltaker ${s.openDay}. desember.` }),
@@ -4894,9 +5472,18 @@ const App = {
     const tittel = el('h1', {}, CONFIG.familie ? el('span', { class: 'skilt__familie', text: CONFIG.familie }) : null, el('span', { class: 'skilt__navn', text: 'Julekalender' }));
     side.append(el('header', { class: 'skilt' }, hoder, el('div', { class: 'skilt__tavle' }, tittel)));
 
-    const hilsen = el('p', { class: 'hilsen' }, 'Hei, ', el('strong', { text: s.name }), '!');
-    if (s.total) hilsen.append(' Du har vunnet ', el('span', { class: 'sum', text: `${s.total} kr` }), ' så langt.');
-    side.append(hilsen, el('p', { class: 'melding', text: this.meldingstekst() }));
+    if (s.isShared) {
+      // fellesbrukeren: juletreet med pynten fra lukene denne mobilen har klart
+      const klart = s.days.filter((d) => d.opened).map((d) => d.day);
+      const tre = el('button', { class: 'pyntrad__tre', 'aria-label': 'Se juletreet ditt', html: fellesTre(klart, this.nyPynt), onclick: () => this.visTre() });
+      this.nyPynt = null;
+      side.append(el('div', { class: 'pyntrad' }, tre,
+        el('div', {}, el('p', { class: 'hilsen', text: 'God jul!' }), el('p', { class: 'melding', text: this.meldingstekst() }))));
+    } else {
+      const hilsen = el('p', { class: 'hilsen' }, 'Hei, ', el('strong', { text: s.name }), '!');
+      if (s.total) hilsen.append(' Du har vunnet ', el('span', { class: 'sum', text: `${s.total} kr` }), ' så langt.');
+      side.append(hilsen, el('p', { class: 'melding', text: this.meldingstekst() }));
+    }
 
     const rutenett = el('div', { class: 'luker' });
     let kol = 0;
@@ -4919,7 +5506,11 @@ const App = {
     if (n === 24) klasser.push('luke--24');
     let innhold;
     let etikett;
-    if (d.opened) {
+    if (d.opened && s.isShared) {
+      klasser.push('luke--apnet');
+      innhold = [el('span', { class: 'luke__nr', text: n }), el('span', { class: 'stubb stubb--pynt', html: PYNT_FELLES[n - 1].svg() })];
+      etikett = `Luke ${n}, klart, ${PYNT_FELLES[n - 1].navn}`;
+    } else if (d.opened) {
       klasser.push('luke--apnet');
       innhold = [el('span', { class: 'luke__nr', text: n }), el('span', { class: 'stubb' }, el('b', { text: d.amount }), el('small', { text: 'kr' }))];
       etikett = `Luke ${n}, åpnet, ${d.amount} kroner`;
@@ -4927,7 +5518,7 @@ const App = {
       klasser.push('luke--last');
       innhold = [String(n)];
       etikett = s.closed ? `Luke ${n}, stengt` : `Luke ${n}, åpner ${n}. desember`;
-    } else if (n === s.openDay || s.isTest) {
+    } else if (n === s.openDay || s.isTest || s.isShared) {
       if (n === s.openDay && !s.isTest) klasser.push('luke--idag');
       innhold = [String(n)];
       etikett = `Luke ${n}, klar til å åpnes`;
@@ -5018,6 +5609,7 @@ const App = {
   visApnet(n) {
     const s = this.status;
     const d = s.days[n - 1];
+    if (s.isShared) { this.visApnetPynt(n); return; }
     const lukk = () => overlay.remove();
     const knapper = [el('button', { class: 'knapp', text: 'Lukk', onclick: lukk })];
     if (s.isTest) {
@@ -5048,13 +5640,47 @@ const App = {
     knapper[knapper.length - 1].focus();
   },
 
+  /** Fellesbrukeren: en luke som er klart, viser pynten. Den kan spilles igjen for moro skyld. */
+  visApnetPynt(n) {
+    const d = this.status.days[n - 1];
+    const lukk = () => overlay.remove();
+    const knapper = [
+      el('button', { class: 'knapp knapp--sekundar', text: 'Spill igjen', onclick: () => { lukk(); this.startSpill(n); } }),
+      el('button', { class: 'knapp', text: 'Lukk', onclick: lukk }),
+    ];
+    const billett = el('div', { class: 'billett billett--pynt', style: { transform: 'none' } },
+      el('p', { class: 'billett__luke', text: `Luke ${n}: ${this.lukenavn(d.type)}` }),
+      el('p', { class: 'billett__tittel', text: n === ANTALL ? 'God jul!' : 'Pynt til treet' }),
+      el('div', { class: 'billett__pynt', html: PYNT_FELLES[n - 1].svg() }),
+      el('p', { class: 'billett__pyntnavn', text: stor(PYNT_FELLES[n - 1].navn) }),
+      el('p', { class: 'billett__info', text: 'Den henger på juletreet ditt.' }));
+    const overlay = el('div', { class: 'avsloring', role: 'dialog', 'aria-modal': 'true', 'aria-label': `Luke ${n}`, onclick: (e) => { if (e.target === overlay) lukk(); } },
+      el('div', {}, el('div', { class: 'automat' }, el('div', { class: 'automat__spalte' }), el('div', { class: 'automat__vindu' }, billett)), el('div', { class: 'handling' }, ...knapper)));
+    document.body.append(overlay);
+    const navnEl = billett.querySelector('.billett__pyntnavn');
+    billett.classList.add('billett--perf');
+    billett.style.setProperty('--perf', `${navnEl.offsetTop + navnEl.offsetHeight + 12}px`);
+    knapper[1].focus();
+  },
+
   /* ---------- Spillskjermen --------------------------------------------- */
 
   startSpill(n) {
+    if (this.spill && this.spill.kontroll && this.spill.kontroll.stopp) {
+      try { this.spill.kontroll.stopp(); } catch (e) { /* ignoreres */ }
+    }
+    this.apning = null;
     const s = this.status;
     const d = s.days[n - 1];
     const type = d.type || 'hjul';
     const spill = SPILL[type] || SPILL.hjul; // ukjent luketype (ikke i denne versjonen av nettsiden) blir lykkehjul
+    const f = this.hentForsok(n);
+    if (spill.flaks && !(f.vinner >= 1 && f.vinner <= spill.flaks)) {
+      f.vinner = 1 + Math.floor(Math.random() * spill.flaks);
+      this.lagreForsok(n, f);
+    }
+    const id = ++this.spillNr;
+    const aktiv = () => !!this.spill && this.spill.id === id;
     const scene = el('div', { class: `scene scene--${SPILL[type] ? type : 'hjul'}` });
     const handling = el('div', { class: 'handling' });
     const tekst = el('p', { class: 'spill-tekst', 'aria-live': 'polite', text: spill.tekst });
@@ -5086,11 +5712,19 @@ const App = {
         handling.append(b);
         return b;
       },
-      vunnet: (ekstra) => this.avslor(n, ekstra),
+      vunnet: (ekstra) => { if (aktiv()) this.avslor(n, ekstra); },
+      tapt: (t) => { if (aktiv()) this.visTap(n, t, spill); },
+      forbered: (ekstra) => { if (aktiv()) this.forbered(n, ekstra); },
+      sjekkSvar: (svar) => this.sjekkSvar(n, svar),
       hentQuiz: () => Api.quiz(this.nokkel, n),
-      aktiv: () => this.spill && this.spill.n === n,
+      aktiv,
+      // forsøk: flaksspill vinner på det forhåndstrukne forsøket; ferdighetsspill får hjelp og vinner senest på femte
+      forsok: f.tap + 1,
+      vinner: spill.flaks ? f.tap + 1 >= f.vinner : true,
+      hjelp: f.tap,
+      sikker: f.tap >= 4,
     };
-    this.spill = { n, type, kontroll: {} };
+    this.spill = { n, id, type, kontroll: {} };
     try {
       this.spill.kontroll = spill.start(ctx) || {};
     } catch (e) {
@@ -5110,6 +5744,7 @@ const App = {
       try { this.spill.kontroll.stopp(); } catch (e) { /* ignoreres */ }
     }
     this.spill = null;
+    this.apning = null;
     this.visKalender();
   },
 
@@ -5119,22 +5754,30 @@ const App = {
     if (this.avslorer) return;
     this.avslorer = true;
     const s = this.status;
+    const felles = !!s.isShared;
+    const forhand = this.apning && this.apning.n === n ? this.apning.p : null;
+    this.apning = null;
     const belop = el('p', { class: 'billett__belop' });
-    const venter = el('p', { class: 'billett__venter', text: 'Skriver ut gevinsten …' });
-    const billett = el('div', { class: 'billett skriver' },
+    const venter = el('p', { class: 'billett__venter', text: felles ? 'Henter pynten …' : 'Skriver ut gevinsten …' });
+    const tittel = n === ANTALL ? 'God jul!' : (felles ? 'Pynt til treet!' : 'Gevinst!');
+    const billett = el('div', { class: `billett skriver${felles ? ' billett--pynt' : ''}` },
       el('p', { class: 'billett__luke', text: `Luke ${n}` }),
-      el('p', { class: 'billett__tittel', text: n === 24 ? 'God jul!' : 'Gevinst!' }), belop, venter);
+      el('p', { class: 'billett__tittel', text: tittel }), belop, venter);
     const handling = el('div', { class: 'handling' });
     const automat = el('div', { class: 'automat' }, el('div', { class: 'automat__spalte' }), el('div', { class: 'automat__vindu' }, billett));
     const ramme = el('div', { class: 'med-cameo' }, automat, handling);
     const overlay = el('div', { class: 'avsloring', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Gevinst' }, ramme);
     document.body.append(overlay);
-    animer(REDUSERT ? 10 : 650, (e) => { billett.style.transform = `translateY(${-100 + 42 * e}%)`; }, ease.utKubisk);
+    const inn = animer(REDUSERT ? 10 : 380, (e) => { billett.style.transform = `translateY(${-100 + 42 * e}%)`; }, ease.utKubisk);
 
+    // registreringen er som regel startet allerede mens spillet avsluttet (forbered)
     let res = null;
+    if (forhand) {
+      try { res = await forhand; } catch (e) { res = null; }
+    }
     while (!res) {
       try {
-        res = await Api.aapne(this.nokkel, n, ekstra);
+        res = await Api.aapne(this.nokkel, n, Object.assign({ forsok: this.hentForsok(n).tap + 1 }, ekstra || {}));
       } catch (e) {
         billett.classList.remove('skriver');
         venter.className = 'billett__feil';
@@ -5152,35 +5795,53 @@ const App = {
           return;
         }
         venter.className = 'billett__venter';
-        venter.textContent = 'Skriver ut gevinsten …';
+        venter.textContent = felles ? 'Henter pynten …' : 'Skriver ut gevinsten …';
         billett.classList.add('skriver');
       }
     }
-    if (res.status) this.status = res.status;
+    this.glemForsok(n);
+    if (felles) {
+      FellesMinne.legg(s.year, n);
+      this.nyPynt = n;
+    }
+    if (res.status) this.status = this.flett(res.status);
+    else if (felles) this.flett(this.status);
     billett.classList.remove('skriver');
+    await inn; // den første delen av utskriften må være ferdig først
     venter.remove();
-    await animer(REDUSERT ? 10 : 520, (e) => { billett.style.transform = `translateY(${-58 + 58 * e}%)`; }, ease.utTilbake);
+    await animer(REDUSERT ? 10 : 360, (e) => { billett.style.transform = `translateY(${-58 + 58 * e}%)`; }, ease.utTilbake);
     billett.style.transform = 'none';
 
-    const tall = el('span', { text: '0' });
-    belop.replaceChildren(tall, el('small', { text: ' kr' }));
-    belop.classList.add('stempel');
     Lyd.vinn();
     vibrer([30, 50, 30]);
     konfetti();
-    await animer(REDUSERT ? 10 : 950, (e) => {
-      const v = Math.round((e * res.amount) / 5) * 5;
-      if (tall.textContent !== String(v)) { tall.textContent = String(v); Lyd.telle(); }
-    }, ease.utKubisk);
-    tall.textContent = String(res.amount);
-    const info = s.isTest
-      ? (s.demo ? 'Dette er en demo. Ingenting blir utbetalt.' : 'Testgevinst, ingenting blir utbetalt.')
-      : 'Gevinsten er registrert og blir utbetalt.';
+    let info;
+    if (felles) {
+      belop.replaceWith(el('div', { class: 'billett__pynt stempel', html: PYNT_FELLES[n - 1].svg() }),
+        el('p', { class: 'billett__pyntnavn', text: stor(PYNT_FELLES[n - 1].navn) }));
+      info = n === ANTALL ? 'Stjerna lyser på toppen av juletreet ditt. God jul!' : 'Den henger nå på juletreet ditt.';
+      const navnEl = billett.querySelector('.billett__pyntnavn');
+      billett.classList.add('billett--perf');
+      billett.style.setProperty('--perf', `${navnEl.offsetTop + navnEl.offsetHeight + 12}px`);
+    } else {
+      const tall = el('span', { text: '0' });
+      belop.replaceChildren(tall, el('small', { text: ' kr' }));
+      belop.classList.add('stempel');
+      await animer(REDUSERT ? 10 : 650, (e) => {
+        const v = Math.round((e * res.amount) / 5) * 5;
+        if (tall.textContent !== String(v)) { tall.textContent = String(v); Lyd.telle(); }
+      }, ease.utKubisk);
+      tall.textContent = String(res.amount);
+      info = s.isTest
+        ? (s.demo ? 'Dette er en demo. Ingenting blir utbetalt.' : 'Testgevinst, ingenting blir utbetalt.')
+        : 'Gevinsten er registrert og blir utbetalt.';
+    }
     if (res.quiz) {
       billett.append(this.quizLinjer(res.quiz));
       // perforeringen og hakkene flyttes opp under beløpet når billetten blir høyere
+      const over = billett.querySelector('.billett__pyntnavn') || billett.querySelector('.billett__belop');
       billett.classList.add('billett--quiz');
-      billett.style.setProperty('--perf', `${belop.offsetTop + belop.offsetHeight + 10}px`);
+      if (over) billett.style.setProperty('--perf', `${over.offsetTop + over.offsetHeight + 10}px`);
     }
     billett.append(el('p', { class: 'billett__info', text: info }));
     this.visCameo(automat, n);
@@ -5198,15 +5859,18 @@ const App = {
     ferdig.focus();
   },
 
-  /** Hvordan det gikk i quizen, og hvem som har svart riktig i dag. */
+  /** Quizen: det riktige svaret, hvor mange forsøk det tok, og hvem som klarte det på første forsøk i dag. */
   quizLinjer(q) {
-    const navn = q.rightNames || [];
+    const navn = q.firstTryNames || [];
     const liste = navn.length > 1 ? `${navn.slice(0, -1).join(', ')} og ${navn[navn.length - 1]}` : navn[0];
-    return el('div', { class: `billett__quiz ${q.isCorrect ? 'billett__quiz--riktig' : ''}` },
-      el('p', {}, el('strong', { text: q.isCorrect ? 'Riktig! ' : (q.answer ? 'Nesten! ' : '') }),
-        q.isCorrect ? `Svaret er ${q.correctText}.` : `Riktig svar er ${q.correctText}.`),
-      q.explanation ? el('p', { class: 'billett__quizforklaring', text: q.explanation }) : null,
-      el('p', { class: 'billett__quizriktige', text: navn.length ? `Riktig i dag: ${liste}.` : 'Ingen har svart riktig i dag ennå.' }));
+    const linjer = [el('p', {}, el('strong', { text: 'Riktig! ' }), `Svaret er ${q.correctText}.`)];
+    if (q.explanation) linjer.push(el('p', { class: 'billett__quizforklaring', text: q.explanation }));
+    if (q.attempts) {
+      const meg = q.attempts === 1 ? 'Du klarte det på første forsøk.' : `Du klarte det på ${q.attempts}. forsøk.`;
+      const andre = navn.length ? ` Riktig på første forsøk i dag: ${liste}.` : '';
+      linjer.push(el('p', { class: 'billett__quizriktige', text: meg + andre }));
+    }
+    return el('div', { class: 'billett__quiz billett__quiz--riktig' }, ...linjer);
   },
 
   /** Navnet på en luketype: innebygd, eller fra fanen Luketyper i regnearket. */
